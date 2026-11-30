@@ -14,6 +14,18 @@
 
     var KEY = 'wop-chat-next';
 
+    // Unnumbered front matter (the Prologue, A01 in the Second Edition). The
+    // Second Edition build sets window.WOP_AOID2_SECOND_EDITION in an inline
+    // script in layouts/chat-menu.njk, as layouts/articles.njk does for
+    // articles-panel.js (AOID2 step 225, R5; ruling AOID2-R5-CHAT-MECHANISM).
+    // With the switch OFF it is absent, the map stays empty, and the label
+    // reads "Article <n>" exactly as before.
+    var UNNUMBERED = {};
+    var SECOND_EDITION = window.WOP_AOID2_SECOND_EDITION;
+    if (SECOND_EDITION) {
+        Object.keys(SECOND_EDITION.unnumbered || {}).forEach(function (k) { UNNUMBERED[k] = SECOND_EDITION.unnumbered[k]; });
+    }
+
     function byNn(nn) {
         for (var i = 0; i < VIDEOS.length; i++) { if (VIDEOS[i].nn === nn) { return VIDEOS[i]; } }
         return null;
@@ -42,7 +54,7 @@
 
         if (title) { title.textContent = v.title; }
         if (label) {
-            label.textContent = v.label || ('Article ' + v.n);
+            label.textContent = v.label || UNNUMBERED[v.code] || ('Article ' + v.n);
             label.hidden = false;
         }
         if (time) {

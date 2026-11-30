@@ -7,6 +7,12 @@
   — the menu is not a reading page, and chat-session.css styles it end to end,
   including a reset for the banner macro's <figure>, which would otherwise
   carry the browser's default margin without those sheets present.
+
+  Second Edition only (AOID2 step 225, R5; ruling AOID2-R5-CHAT-MECHANISM,
+  option 1): the inline window.WOP_AOID2_SECOND_EDITION signal, the same kind
+  layouts/articles.njk sets for js/articles-panel.js, carries the "unnumbered"
+  map, so js/chat-menu.js labels A01 "Prologue" in "Next up". With the switch
+  OFF nothing is emitted.
 #}
 {% extends "layouts/base.njk" %}
 
@@ -21,5 +27,6 @@
 
 {% block scripts %}
 <script>window.WOP_CHAT_VIDEOS = {{ chat_videos | dump | safe }};</script>
-<script src="/js/chat-menu.js?v={{ site.version }}"></script>
+{% if aoidSecondEdition.on %}<script>window.WOP_AOID2_SECOND_EDITION = { unnumbered: { A01: "Prologue" } };</script>
+{% endif %}<script src="/js/chat-menu.js?v={{ site.version }}"></script>
 {% endblock %}

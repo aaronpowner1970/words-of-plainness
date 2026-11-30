@@ -19,9 +19,21 @@ REPO = Path(__file__).resolve().parents[2]
 SRC = REPO / "src" / "pages" / "studies" / "broken-vessels.njk"
 PAGE = "studies/broken-vessels/index.html"
 
-# Copied from the approved-wording file (WoP_AOID2_Step208_BrokenVessels_ApprovedWording_20261109.md), not retyped.
-APPROVED_P2 = "The doctrine resonates beyond Article 10. Article 8, <em>Of Fellow Believers</em>, names the unilateral fellowship the church is called to extend across institutional differences &mdash; and that fellowship is possible only because no institution is the foundation of any disciple's salvation. Article 9, <em>Of Finding Our Way</em>, holds that the disciple's walk does not require the approval of any person, tradition, or institution beyond the approval of Christ Himself. Article 11, <em>Of Covenants and Commitments</em>, names the disciple's covenant relationship with God Himself rather than with any structure that claims Him."
-P1_TITLE = "Article 10, <em>Of Living by Grace</em>"
+# Copied from src/pages/studies/broken-vessels.njk, section "The Doctrine and the Ministry", not retyped: the wording
+# approved in AOID2 step 318 (WoP_AOID2_Step318_BrokenVessels_ApprovedWording_20261124.md) and committed in b1c0695
+# (AOID2 step 319, CODE-AOID2-130). fb0565c (step 330) and a8ec2b0 (step 332) left this section unchanged.
+# Step 318 gates one clause of paragraph 2 by the Second Edition switch, so the source, the OFF build and the ON
+# build each carry their own form of it.
+P2_HEAD = "The doctrine reaches into other Articles as well. <em>Of Jesus Christ</em> proclaims Him &ldquo;the one perfect vessel in whom the will of God has been made flesh,&rdquo; and every cracked vessel in these pages is measured against that one. <em>Of Salvation</em> claims no right to sit upon the throne of Christ, &ldquo;judging no soul to be saved or condemned in His place&rdquo;; the discipline of this doctrine extends that refusal to whole peoples. <em>Of Fellow Believers</em> holds every soul who comes to Christ as family &ldquo;whether or not ours has treated them rightly"
+P2_ON = ",&rdquo; and with the apostle it does not forsake the assembling of ourselves together;"
+P2_OFF = "&rdquo;;"
+P2_TAIL = " this essay shows how a wounded disciple can keep that word. <em>Of Finding Our Way</em> holds that the disciple's walk needs no approval beyond the approval of Christ Himself, and this essay's account of spiritual sovereignty guards that principle against its counterfeit. <em>Of Living by Grace</em> calls the Christian life &ldquo;a walk, a maturing, a becoming,&rdquo; and the arc traced in the addendum is that becoming at the scale of a church. <em>Of Covenants and Commitments</em> names the disciple's covenant relationship with God Himself rather than with any structure that claims Him. And <em>Of Our Confidence</em> proclaims a gospel &ldquo;for the flawed, the weary, the wounded, and the searching&rdquo;&mdash;the readers this essay was written for."
+APPROVED_P2 = {
+    "source": P2_HEAD + "{% if aoidSecondEdition.on %}" + P2_ON + "{% else %}" + P2_OFF + "{% endif %}" + P2_TAIL,
+    "off": P2_HEAD + P2_OFF + P2_TAIL,
+    "on": P2_HEAD + P2_ON + P2_TAIL,
+}
+P1_TITLE = "the Article <em>Of God's Word</em>"
 GONE = ("Of the Restoration", "Of Our Fellow Believers", "Article 13, <em>Of Covenants")
 
 
@@ -53,9 +65,9 @@ def section(html):
     return html[start:html.index("</section>", start)]
 
 
-def check(html):
+def check(html, form):
     sec = section(html)
-    assert '<p class="study-prose">' + APPROVED_P2 + "</p>" in sec
+    assert '<p class="study-prose">' + APPROVED_P2[form] + "</p>" in sec
     assert P1_TITLE + "," in sec
     assert "<em>Living by Grace</em>" not in sec
     for gone in GONE:
@@ -63,12 +75,12 @@ def check(html):
 
 
 def test_source_carries_the_approved_wording():
-    check(SRC.read_text(encoding="utf-8"))
+    check(SRC.read_text(encoding="utf-8"), "source")
 
 
 def test_built_page_off(site_off):
-    check((site_off / PAGE).read_text(encoding="utf-8"))
+    check((site_off / PAGE).read_text(encoding="utf-8"), "off")
 
 
 def test_built_page_on(site_on):
-    check((site_on / PAGE).read_text(encoding="utf-8"))
+    check((site_on / PAGE).read_text(encoding="utf-8"), "on")

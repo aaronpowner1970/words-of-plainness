@@ -18,6 +18,11 @@ description: "Host menu for a live Words of Plainness chat."
   everyone else it is the between-videos screen, so the welcome block is the
   biggest thing on it and the standing line says mics are open — which, in this
   evening's shape, is the one stretch when they are.
+
+  Second Edition (AOID2 step 225, R5; ruling AOID2-R5-CHAT-MECHANISM, option 1):
+  the A01 card's "Article [n]" slot reads "Prologue". The "Next up" label
+  (js/chat-menu.js) follows it through the signal in layouts/chat-menu.njk.
+  With the switch OFF both are unchanged.
 #}
 <div class="chat-menu" data-pagefind-ignore>
 
@@ -53,7 +58,7 @@ description: "Host menu for a live Words of Plainness chat."
         <li class="chat-card" data-chat-card="{{ v.nn }}">
             <a class="chat-card-link" href="{{ v.href }}">
                 {{ banner(v.banner, cls="chat-card-banner") }}
-                <span class="chat-card-article">Article {{ v.n }}</span>
+                <span class="chat-card-article">{% if aoidSecondEdition.on and v.code == "A01" %}Prologue{% else %}Article {{ v.n }}{% endif %}</span>
                 <span class="chat-card-title">{{ v.title }}</span>
                 {% if v.label %}<span class="chat-card-label">{{ v.label }}</span>{% endif %}
                 {#- A film that is normally shown in part says so on the card, with
