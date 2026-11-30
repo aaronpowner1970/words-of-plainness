@@ -4,7 +4,11 @@
    The poster img carries slide-01.webp's own size (3840x2160), so its 16:9 box is reserved before the
    lazy image arrives. Without it the poster grew from 0 to about 358 px after a link such as
    /articles/#of-salvation had started scrolling, and the Article landed that far down (CODE-AOID2-117).
-   If the poster image is ever replaced, update width and height to the new file. #}
+   If the poster image is ever replaced, update width and height to the new file.
+   Second Edition (AOID2 step 225, ruling AOID2-STEP131-RECONCILE, R5): on slide 4 (Of Plainness, the
+   Prologue) the jump link reads "Open the Prologue" instead of "Open Article 1". render() rewrites the
+   link's lead text node and #psJumpNum, so the link keeps its three flex items (and its gap spacing) on
+   every slide. With the switch OFF the link is unchanged. #}
 <style>
 .ps-poster{display:block;width:100%;margin:1.75rem 0 .5rem;padding:0;border:1px solid rgba(212,175,105,.4);border-radius:14px;overflow:hidden;background:#2a1618;cursor:pointer;position:relative;line-height:0;transition:transform .2s,box-shadow .2s,border-color .2s;}
 .ps-poster:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(0,0,0,.45);border-color:rgba(212,175,105,.7);}
@@ -227,7 +231,7 @@
     counter.textContent=idx+' / '+COUNT;
     prevBtn.disabled=(idx===1); nextBtn.disabled=(idx===COUNT);
     var art=articleFor(idx);
-    if(art){ jumpNum.textContent=art.num; jump.href='#'+art.anchor; jump.hidden=false; } else { jump.hidden=true; }
+    if(art){ {% if aoidSecondEdition.on %}jumpNum.previousSibling.nodeValue=(art.num===1)?'Open the ':'Open Article '; jumpNum.textContent=(art.num===1)?'Prologue':art.num;{% else %}jumpNum.textContent=art.num;{% endif %} jump.href='#'+art.anchor; jump.hidden=false; } else { jump.hidden=true; }
     try{ localStorage.setItem(STORE, idx); }catch(e){}
     syncZoomControls();
     pre(idx+1); pre(idx-1);

@@ -25,6 +25,6 @@ eleventyExcludeFromCollections: true
 # so A04's apostrophe would otherwise ship as "Of God&amp;#39;s Word".
 eleventyComputed:
   title: "{{ video.title | safe }}: Chat"
-  description: "Presentation view of the Article {{ video.n }} reading, for a live Words of Plainness chat."
+  description: "Presentation view of the {% if aoidSecondEdition.on and video.code == 'A01' %}Prologue{% else %}Article {{ video.n }}{% endif %} reading, for a live Words of Plainness chat."
   canonical: "/articles/video-{{ video.nn }}/"
 ---

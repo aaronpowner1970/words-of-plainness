@@ -38,7 +38,7 @@ Restoration column (ratified): Moroni 6:4-6 ("they did meet together oft... to p
 
 ### G3, version 2 (Article 8, unscored): APPROVED verbatim by Aaron 16 Oct 2026
 
-The 22 Sep 2026 floor above stays as the version 1 record (C2). This is version 2, the floor the Second Edition span s21 carries.
+The 22 Sep 2026 floor above stays as the version 1 record (C2). This is version 2, the floor the Second Edition span s21 carries. (note added by CODE-AOID2-40, 16 Oct 2026; not floor text)
 
 **Floor, version 2:**
 
@@ -161,7 +161,7 @@ Restoration column (ratified): D&C 58:42 ("he who has repented of his sins, the 
 
 ## G15. "Your Father" (Article 8, unscored): RATIFIED by Aaron 16 Oct 2026 (AOID2-A08-G4-FATHER option 1; wording AOID2-A08-G15-ANCHORS)
 
-Where it goes: Article 8, the second Father span (s19), beside the "Our Father" span (G4).
+Where it goes: Article 8, the second Father span (s19), beside the "Our Father" span (G4). (note added by CODE-AOID2-40, 16 Oct 2026; not floor text)
 
 > The Article confesses only what John 20:17 and Matthew 5:16 confess: Christ called God His disciples' Father as well as His own, 'my Father, and your Father,' and taught that their good works should glorify their Father which is in heaven. This is the floor. It does not settle whether Christ's sonship and ours are of one kind or two, how disciples become children of God, whether by creation, adoption, new birth or spirit birth, or what 'my God, and your God' says of the Son; each tradition fills those in its own house.
 

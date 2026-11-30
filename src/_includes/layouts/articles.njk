@@ -51,7 +51,7 @@
         <div class="dropdown-menu dropup" id="bottomFeaturesDropdown">
             <button class="dropdown-item" id="btnArticlesPodcastBottom" type="button">
                 <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor"/></svg>
-                <span>Articles Podcast</span>
+                <span>Articles Podcast{% if aoidSecondEdition.on %} · First Edition{% endif %}</span>
             </button>
             <button class="dropdown-item" id="btnMusicalTestimonyBottom" type="button">
                 <svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 18V5l12-2v13" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="6" cy="18" r="3" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="18" cy="16" r="3" stroke="currentColor" stroke-width="2" fill="none"/></svg>
@@ -468,7 +468,7 @@
 <div class="pod-backdrop" id="podBackdrop" aria-hidden="true"></div>
 <div class="pod-modal" id="podModal" role="dialog" aria-modal="true" aria-labelledby="podTitle" aria-hidden="true">
     <button class="pod-close" id="podClose" aria-label="Close articles podcast" type="button">&#10005;</button>
-    <p class="pod-eyebrow">Articles Podcast</p>
+    <p class="pod-eyebrow">Articles Podcast{% if aoidSecondEdition.on %} · First Edition{% endif %}</p>
     <h2 class="pod-title" id="podTitle">The Interfaith Chat Room</h2>
     <p class="pod-label">A dramatized companion &middot; the thirteen Articles as lived conversation{% if aoidSecondEdition.on %} <span class="an-edition-tag">First Edition</span>{% endif %}</p>
     <ul class="pod-eplist" id="podEplist">

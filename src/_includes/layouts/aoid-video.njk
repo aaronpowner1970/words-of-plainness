@@ -28,6 +28,10 @@
 
   Article 3 has no reading video: /articles/video-03/ redirects to /creation/
   in vercel.json, so it is absent from aoid_videos.json and never paginated.
+
+  Second Edition (AOID2 step 225, ruling AOID2-STEP131-RECONCILE, R5): for A01
+  the three "Article [n]" slots below (chat bar label, hero eyebrow, entry
+  eyebrow) read "Prologue". With the switch OFF they are unchanged.
 #}
 {% extends "layouts/base.njk" %}
 
@@ -49,11 +53,11 @@
      (chat/bar.njk). The practice line is a scored teaching element, so it is
      ONE string here, shown by the hero on the public page and by the bar on
      the chat page. #}{% set practiceLine = "Listen first. Afterward, trace each underlined claim to its witnesses." %}{% if chat %}
-{%- set barLabel = "Article " + video.n + " · " + video.title %}
+{%- set barLabel = ("Prologue" if (aoidSecondEdition.on and video.code == "A01") else "Article " + video.n) + " · " + video.title %}
 {%- set barAboutId = "aoidAboutBtn" %}
 {% include "chat/bar.njk" %}{% else %}
 <section class="chapter-hero creation-hero aoid-hero" data-pagefind-ignore>
-    <p class="articles-eyebrow">Articles of Interfaith Discipleship &middot; Article {{ video.n }}</p>
+    <p class="articles-eyebrow">Articles of Interfaith Discipleship &middot; {% if aoidSecondEdition.on and video.code == "A01" %}Prologue{% else %}Article {{ video.n }}{% endif %}</p>
     <h1 class="chapter-title">{{ video.title }}</h1>
     <p class="articles-subtitle">A Reading</p>
     <p class="aoid-practice">{{ practiceLine }}</p>
@@ -163,7 +167,7 @@
 <div class="creation-entry aoid-entry" id="aoidEntry" role="dialog" aria-modal="true" aria-labelledby="aoidEntryTitle">
     <div class="creation-entry-card">
         {{ banner(video.banner, eager=true, cls="aoid-entry-banner") }}
-        <p class="aoid-entry-eyebrow">Article {{ video.n }} &middot; {{ video.title }}</p>
+        <p class="aoid-entry-eyebrow">{% if aoidSecondEdition.on and video.code == "A01" %}Prologue{% else %}Article {{ video.n }}{% endif %} &middot; {{ video.title }}</p>
         <h2 id="aoidEntryTitle">This film is a form of worship.</h2>
         <p>It is meant to praise God and share faith in His wonders, using the words of the scriptures in plainness and gratitude. We pray that you receive it in the Spirit it was intended.</p>
         <p class="creation-entry-nop">No endorsements or polemics implied &mdash; of creeds, theologies, philosophies, traditions, or dogmas.</p>

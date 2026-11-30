@@ -11,5 +11,5 @@ permalink: "/articles/video-{{ video.nn }}/"
 # description — visible as raw entity text in the tab and in search results.
 eleventyComputed:
   title: "{{ video.title | safe }}: A Reading"
-  description: "{{ video.title | safe }} — the reading of Article {{ video.n }} of the Articles of Interfaith Discipleship. The article follows the film line by line, and every claim opens its biblical and Restoration witnesses beside it."
+  description: "{{ video.title | safe }} — the reading of {% if aoidSecondEdition.on and video.code == 'A01' %}the Prologue{% else %}Article {{ video.n }}{% endif %} of the Articles of Interfaith Discipleship. The article follows the film line by line, and every claim opens its biblical and Restoration witnesses beside it."
 ---
