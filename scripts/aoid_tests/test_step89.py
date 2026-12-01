@@ -615,9 +615,45 @@ def test_c1_clauses_are_borne_out_by_the_switch_on_build(site_on):
     assert arts.count("Kept only in this browser. Nothing is sent.") == 13
 
 
+# The switch-OFF /living-tree/ page: built but hidden. The robots meta comes from src/_includes/layouts/base.njk (noindex is
+# set in src/pages/living-tree.njk when the switch is OFF). Each Second-Edition-only marker is copied from the switch-ON build
+# of src/pages/living-tree.njk (CODE-AOID2-142, wop-scratch/v142): present there, absent from the switch-OFF build.
+LT_NOINDEX = '<meta name="robots" content="noindex">'
+LT_SE_ONLY = (
+    'class="ltl-text ltl-a6a"',              # the A6a block
+    '<p class="an-practice">',               # L1
+    '<div class="an-before" role="note">',   # L2
+    '<p class="an-correction-line">',        # L3, the closing correction link
+    '<p class="ltl-correction">',            # 2.5, the per-branch correction line
+    'href="/aoid/corrections/"',             # every correction link
+    '/css/articles-tabs.css',
+    'Many Branches, Rooted in Jesus of Nazareth',
+    'What the sixteen cover.',
+    'The Tree shows twenty-five branches.',
+    'href="/articles/#a02-method"',
+)
+
+
+def assert_living_tree_hidden_off(site_off, site_on):
+    """Switch OFF: /living-tree/ exists, is noindex, carries no Second-Edition-only marker, and no other built page links to it."""
+    p = site_off / "living-tree" / "index.html"
+    assert p.exists()
+    h = p.read_text(encoding="utf8")
+    assert h.count(LT_NOINDEX) == 1
+    on = (site_on / "living-tree" / "index.html").read_text(encoding="utf8")
+    for m in LT_SE_ONLY:
+        assert m in on, "marker no longer in the switch-ON page, so its absence proves nothing: " + m
+        assert m not in h, m
+    link = re.compile(r'href="(?:https?://[^"/]+)?/living-tree/')
+    linking = [f.relative_to(site_off).as_posix() for f in site_off.rglob("*.html")
+               if f != p and link.search(f.read_text(encoding="utf8", errors="replace"))]
+    assert linking == []
+
+
+# Steps 200 and 163; ruling AOID2-LT-TPS-OFFSCORE option 1; ruling AOID2-LT-TEST89-EXPECTATION option 1: present but hidden with the switch OFF.
 def test_living_tree_page(site_on, site_off):
-    """A6a: the page exists only with the switch ON, from the approved wording, with the note read from its source."""
-    assert not (site_off / "living-tree").exists()
+    """A6a: the page's A6a text appears only with the switch ON, from the approved wording, with the note read from its source."""
+    assert_living_tree_hidden_off(site_off, site_on)
     h = (site_on / "living-tree" / "index.html").read_text(encoding="utf8")
     t = text_of(h)
     src = METHOD.read_text(encoding="utf8").replace("\r\n", "\n")
@@ -725,6 +761,7 @@ def test_oriental_orthodox_still_being_confirmed_sentence(site_on):
     assert "**Still being confirmed.** " + new in src and "**Still being confirmed.** Two Oriental" not in src
 
 
+# Steps 200 and 163; ruling AOID2-LT-TPS-OFFSCORE option 1; ruling AOID2-LT-TEST89-EXPECTATION option 1: present but hidden with the switch OFF.
 def test_living_tree_teaching_lines(site_on, site_off):
     """L1-L3 (approved 25 Oct 2026), from the A6a section, by the same components as T1-T3, in the approved places."""
     h = (site_on / "living-tree" / "index.html").read_text(encoding="utf8")
@@ -745,4 +782,4 @@ def test_living_tree_teaching_lines(site_on, site_off):
     assert h.index("View the map at full size") < h.index(p3)
     assert "<input" not in p2 and "<textarea" not in p2
     assert "/css/articles-tabs.css" in h
-    assert not (site_off / "living-tree").exists()
+    assert_living_tree_hidden_off(site_off, site_on)
