@@ -196,6 +196,32 @@
 
         // When narration exists, the player bar is the read-aloud
         // experience for the full article — no per-section TTS buttons.
+
+        // Read-along sync (front matter narrationTimestamps): the chapter
+        // engine in js/audio-sync.js, scoped to the page's text container.
+        // Paragraph highlight, auto-scroll and click-to-seek; blocks without
+        // a time stay inert. Clicks seek only while the player is open or
+        // playing, as on chapter pages.
+        if (config.timestamps && window.AudioSync && typeof window.AudioSync.initScoped === 'function') {
+            var live = window.AudioSync.initScoped({
+                timestamps: config.timestamps,
+                audio: audio,
+                container: config.syncContainer || '[data-pagefind-body]',
+                isActive: function () { return isOpen; },
+                showPlayer: function () { if (!isOpen) showBar(); },
+                firstAtZero: true
+            });
+
+            // Contents tray: choosing a narrated heading seeks there too.
+            if (live) {
+                var tocLinks = document.querySelectorAll('.study-toc-link[data-block]');
+                for (var t = 0; t < tocLinks.length; t++) {
+                    tocLinks[t].addEventListener('click', function () {
+                        window.AudioSync.seekToBlock(parseInt(this.getAttribute('data-block'), 10));
+                    });
+                }
+            }
+        }
     }
 
     // ================================================================

@@ -32,6 +32,21 @@
  *       cue: NR_09_CUE_01_Humility.mp3
  *       paragraphs: [1, 23]
  *       timestamps: chapter-09-s01.json
+ *
+ * SCOPED MODE (initScoped — study pages first, /articles/ read-aloud later):
+ *   The same engine bound to one container instead of the whole document:
+ *     AudioSync.initScoped({
+ *       timestamps,       // Format C object: p{N} times, s{N} → paragraph
+ *       audio,            // any HTMLMediaElement
+ *       container,        // selector or element; blocks are looked up inside it
+ *       blockSelector,    // default '[data-paragraph]'
+ *       isActive,         // () => bool — is the reader's player open/playing?
+ *       showPlayer,       // () => void — open the reader's player
+ *       firstAtZero       // highlight the first block from 0.0 (title pre-roll)
+ *     });
+ *   Only blocks that have a p{N} time become clickable; the rest stay inert.
+ *   Chapter pages never call initScoped, so root stays the document and every
+ *   chapter code path below behaves exactly as before.
  */
 
 const AudioSync = {
@@ -62,7 +77,51 @@ const AudioSync = {
     // Cleared once the canplay event fires and the seek is executed.
     _pendingSeekTime: null,
 
+    // Scoped mode (initScoped). null → whole document, chapter behaviour.
+    root: null,
+    blockSelector: '[data-paragraph]',
+    scope: null,
+
     /* ── Init ───────────────────────────────────────────────────────── */
+
+    /**
+     * Scoped init: bind the engine to one container and one audio element.
+     * See SCOPED MODE in the header. Returns true when sync is live.
+     */
+    initScoped(opts) {
+        opts = opts || {};
+        const root = typeof opts.container === 'string'
+            ? document.querySelector(opts.container)
+            : opts.container;
+        if (!root || !opts.audio || !opts.timestamps) return false;
+
+        this.root          = root;
+        this.blockSelector = opts.blockSelector || '[data-paragraph]';
+        this.scope         = {
+            isActive:   typeof opts.isActive === 'function' ? opts.isActive : null,
+            showPlayer: typeof opts.showPlayer === 'function' ? opts.showPlayer : null,
+            firstAtZero: !!opts.firstAtZero
+        };
+        this.audioPlayer = opts.audio;
+        this._legacyInit(opts.timestamps, null, null);
+        return this.state === 'PLAYING_PROSE' && this.paragraphTimes.length > 0;
+    },
+
+    /**
+     * Seek to a block's p{N} time (used by the study contents tray).
+     * Respects the same "player is open or playing" gate as a block click.
+     * Returns true if a seek happened.
+     */
+    seekToBlock(paraIdx) {
+        const entry = this.paragraphTimes.find(([idx]) => idx === paraIdx);
+        if (!entry || !this._isPlayerActive()) return false;
+        this._seekWithinCurrentSection(entry[1]);
+        return true;
+    },
+
+    _scopeRoot() {
+        return this.root || document;
+    },
 
     /**
      * Initialize section-based audio sync.
@@ -201,6 +260,31 @@ const AudioSync = {
     /* ── Sentence Click-to-Seek ─────────────────────────────────────── */
 
     _makeClickable() {
+        const root = this._scopeRoot();
+
+        // Scoped mode: only blocks that carry a p{N} time are clickable, so
+        // unnarrated blocks (e.g. an addendum) neither look nor act clickable.
+        if (this.scope) {
+            const timed = new Set(this.paragraphTimes.map(([idx]) => idx));
+            root.querySelectorAll('.sentence[data-index]').forEach(el => {
+                el.classList.add('clickable');
+                el.addEventListener('click', (e) => {
+                    if (e.target.closest('a')) return;
+                    this._onSentenceClick(el);
+                });
+            });
+            root.querySelectorAll(this.blockSelector).forEach(el => {
+                const idx = parseInt(el.dataset.paragraph, 10);
+                if (!timed.has(idx)) return;
+                el.classList.add('clickable');
+                el.addEventListener('click', (e) => {
+                    if (e.target.closest('a')) return;
+                    this._onParagraphClick(el);
+                });
+            });
+            return;
+        }
+
         // Sentence-span chapters (Chs 2–10): click a sentence to seek.
         document.querySelectorAll('.sentence[data-index]').forEach(el => {
             el.classList.add('clickable');
@@ -305,6 +389,10 @@ const AudioSync = {
     },
 
     _showPlayer() {
+        if (this.scope) {
+            if (this.scope.showPlayer) this.scope.showPlayer();
+            return;
+        }
         const playerEl = document.getElementById('audioPlayer');
         if (playerEl && !playerEl.classList.contains('visible')) {
             playerEl.classList.add('visible');
@@ -312,6 +400,10 @@ const AudioSync = {
     },
 
     _isPlayerActive() {
+        if (this.scope) {
+            const isPlaying = this.audioPlayer && !this.audioPlayer.paused;
+            return isPlaying || (this.scope.isActive ? !!this.scope.isActive() : false);
+        }
         const playerEl = document.getElementById('audioPlayer');
         const isVisible = playerEl && playerEl.classList.contains('visible');
         const isPlaying = this.audioPlayer && !this.audioPlayer.paused;
@@ -455,13 +547,15 @@ const AudioSync = {
         this._clearHighlight();
         if (paragraphIndex < 0) return;
 
+        const root = this._scopeRoot();
+
         // Section/Ch7+ architecture: highlight by data-paragraph
-        let el = document.querySelector(`[data-paragraph="${paragraphIndex}"]`);
+        let el = root.querySelector(`[data-paragraph="${paragraphIndex}"]`);
 
         // Legacy bare-numeric architecture (Chs 1-6): no data-paragraph,
         // fall back to highlighting the sentence span by data-index
         if (!el) {
-            el = document.querySelector(`[data-index="${paragraphIndex}"]`);
+            el = root.querySelector(`[data-index="${paragraphIndex}"]`);
         }
 
         if (!el) return;
@@ -477,7 +571,7 @@ const AudioSync = {
     },
 
     _clearHighlight() {
-        document.querySelectorAll('[data-paragraph].highlighted, [data-index].highlighted')
+        this._scopeRoot().querySelectorAll('[data-paragraph].highlighted, [data-index].highlighted')
             .forEach(el => el.classList.remove('highlighted'));
     },
 
@@ -485,7 +579,10 @@ const AudioSync = {
         const rect = el.getBoundingClientRect();
         const vh   = window.innerHeight;
         if (rect.top < vh * 0.3 || rect.bottom > vh * 0.7) {
-            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            // Scoped mode honours prefers-reduced-motion; chapters unchanged.
+            const reduce = this.scope && window.matchMedia &&
+                window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
         }
     },
 
@@ -537,6 +634,12 @@ const AudioSync = {
         if (this.paragraphTimes.length === 0) {
             console.log('AudioSync (legacy): No timestamps — sync disabled');
             return;
+        }
+
+        // Scoped mode: as the sections path does, let the first block light
+        // from 0.0 so a spoken title pre-roll does not leave the page unlit.
+        if (this.scope && this.scope.firstAtZero) {
+            this.paragraphTimes[0] = [this.paragraphTimes[0][0], 0.0];
         }
 
         const allZero = this.paragraphTimes.every(([, t]) => t === 0);

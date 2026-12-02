@@ -2,6 +2,56 @@
 
 {% block styles %}
 {% if narration %}<link rel="stylesheet" href="/css/read-aloud-study.css?v={{ site.version }}">
+{% endif %}{% if toc == true %}<link rel="stylesheet" href="/css/articles-panel.css?v={{ site.version }}">
+<link rel="stylesheet" href="/css/study-toc.css?v={{ site.version }}">
+{% endif %}{% endblock %}
+
+{% block content %}{{ super() }}{% if toc == true %}
+{#
+  Contents tray (toc: true). Reuses the Articles drawer markup and classes
+  (an-tab / an-drawer / an-link, styled by articles-panel.css) and the
+  /about/under-the-hood/ script (js/uth-toc.js) for open/close, focus, inert,
+  Escape / outside-click and scroll-spy. It sits OUTSIDE div[data-pagefind-body]
+  so the narration block indexes never move. The list is filled at build time
+  by the studyBlockSync transform in .eleventy.js from the page's own headings.
+#}
+<div data-pagefind-ignore>
+<button class="an-tab uth-tab" id="anTab"
+        aria-label="Open page contents"
+        aria-expanded="false"
+        aria-controls="anDrawer"
+        type="button">
+    <span class="an-tab-label">Contents</span>
+    <svg class="an-tab-chevron" viewBox="0 0 24 24" width="11" height="11"
+         fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+         aria-hidden="true">
+        <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+</button>
+
+<aside class="an-drawer study-toc-drawer" id="anDrawer"
+       role="navigation"
+       aria-label="Page contents"
+       aria-hidden="true"
+       data-focus-trap
+       inert>
+    <div class="an-drawer-header">
+        <span class="an-drawer-title">On this page</span>
+        <button class="an-drawer-close" id="anClose"
+                aria-label="Close contents" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+        </button>
+    </div>
+
+    <nav class="an-drawer-nav" aria-label="Jump to section">
+        <ul class="an-drawer-list study-toc-list" data-study-toc></ul>
+    </nav>
+</aside>
+</div>
 {% endif %}{% endblock %}
 
 {% block scripts %}
@@ -10,8 +60,12 @@ window.STUDY_AUDIO_CONFIG = {
     {% if narration %}
     narrationUrl: 'https://media.wordsofplainness.org/web/{{ narration }}',
     {% endif %}
-    title: {{ title | dump | safe }}
+    title: {{ title | dump | safe }}{% if narrationTimestamps and timestamps[narrationTimestamps] %},
+    syncContainer: '[data-pagefind-body]',
+    timestamps: {{ timestamps[narrationTimestamps] | dump | safe }}{% endif %}
 };
 </script>
-<script src="/js/read-aloud-study.js"></script>
+{% if narrationTimestamps %}<script src="/js/audio-sync.js?v={{ site.version }}"></script>
+{% endif %}<script src="/js/read-aloud-study.js"></script>
+{% endif %}{% if toc == true %}<script src="/js/uth-toc.js?v={{ site.version }}" defer></script>
 {% endif %}{% endblock %}

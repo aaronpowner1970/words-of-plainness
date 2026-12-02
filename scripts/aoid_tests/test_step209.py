@@ -10,6 +10,7 @@ in both editions, so the page reads the same with the Second Edition switch OFF 
 Run: python -m pytest scripts/aoid_tests/test_step209.py
 """
 import os
+import re
 import subprocess
 from pathlib import Path
 
@@ -65,8 +66,16 @@ def section(html):
     return html[start:html.index("</section>", start)]
 
 
+def strip_sync_hooks(sec):
+    # Ruling AOID2-BV-TEST209-SYNC-ATTRS option 1 (AOID2 step 337, CODE-AOID2-146): the read-along sync transform
+    # adds data-paragraph="N" and a leading "sync-para " in the class to each indexed block. Remove those two hooks,
+    # and nothing else, so the approved wording below is still pinned character for character.
+    sec = re.sub(r' data-paragraph="\d+"', "", sec)
+    return sec.replace('class="sync-para ', 'class="')
+
+
 def check(html, form):
-    sec = section(html)
+    sec = strip_sync_hooks(section(html))
     assert '<p class="study-prose">' + APPROVED_P2[form] + "</p>" in sec
     assert P1_TITLE + "," in sec
     assert "<em>Living by Grace</em>" not in sec

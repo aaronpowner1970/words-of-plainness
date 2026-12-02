@@ -10,6 +10,8 @@
  *   - scroll-spy marks the current section (.an-active + aria-current), the
  *     way articles-progress.js does for the Articles list
  * Smooth scrolling is skipped when the reader prefers reduced motion.
+ * Also used by the study contents tray (layouts/study.njk, toc: true), which
+ * adds data-focus-trap to keep Tab inside the open tray.
  */
 (function () {
     'use strict';
@@ -61,6 +63,28 @@
             setOpen(false, true);
         }
     });
+
+    // Opt-in focus trap (the study contents tray sets data-focus-trap): while
+    // the tray is open, Tab and Shift+Tab cycle through its own controls.
+    // Trays without the attribute (/about/under-the-hood/) behave as before.
+    if (drawer.hasAttribute('data-focus-trap')) {
+        drawer.addEventListener('keydown', function (e) {
+            if (!open || e.key !== 'Tab') return;
+            var items = Array.prototype.filter.call(
+                drawer.querySelectorAll('a[href], button:not([disabled])'),
+                function (el) { return el.getClientRects().length > 0; }
+            );
+            if (!items.length) return;
+            var first = items[0], last = items[items.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+            }
+        });
+    }
 
     var links = Array.prototype.slice.call(drawer.querySelectorAll('.uth-toc-link'));
 

@@ -783,6 +783,193 @@ module.exports = function(eleventyConfig) {
     });
 
     // =========================================
+    // STUDY BLOCK SYNC + CONTENTS TRAY TRANSFORM (study pages)
+    // -----------------------------------------------------------------
+    // The study-page counterpart of paragraphSync above. It runs only on
+    // pages built with layouts/study.njk, and only when their front matter
+    // asks for it — every other page is returned untouched:
+    //
+    //   narration: + narrationTimestamps:   → block index (read-along sync)
+    //   toc: true                            → heading ids + contents tray list
+    //
+    // BLOCK INDEX. Scope: the page's <div data-pagefind-body> (balanced to its
+    // own </div>). Indexed, in document order, 0-based: every <h2>, <h3>, <p>,
+    // <li>, and <div class="study-scripture-block"> (AOID2 Broken Vessels
+    // ruling F1: the opening scripture paraphrase is narrated and is a block of
+    // its own). Each gets class="sync-para" and data-paragraph="N", the same
+    // hooks the chapter engine (js/audio-sync.js) already reads, so the
+    // timestamp JSON is Format C ("p{N}" / "s{N}"). <script>/<style> contents
+    // are masked first, as in paragraphSync. Unnarrated blocks keep their index
+    // (numbering stays one-to-one with the page); they simply have no p{N}.
+    //
+    // CONTENTS TRAY. Every <h2>/<h3> in the same scope that has no id gets one
+    // ("h-" + slug of its text; existing ids are never changed). The layout's
+    // empty <ul … data-study-toc></ul> — outside data-pagefind-body, so block
+    // indexes never move — is filled with a two-level list (H2, with its H3s
+    // nested), split into groups by front matter tocGroups:
+    //     tocGroups: [{ label: "Essay" }, { label: "Addendum", from: "addendum-gate" }]
+    // where `from` is the id of the element at which that group begins. When
+    // sync is on, each link carries data-block="N" so choosing it can seek.
+    // =========================================
+    const matter = require('gray-matter');
+
+    function studyFrontMatter(inputPath) {
+        try {
+            return matter(fs.readFileSync(inputPath, 'utf8')).data || null;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function slugifyHeading(html) {
+        return html
+            .replace(/<[^>]+>/g, '')
+            .replace(/&nbsp;|&ensp;|&emsp;|&mdash;|&ndash;/g, ' ')
+            .replace(/&amp;/g, ' and ')
+            .replace(/&([a-z])(uml|acute|grave|circ|tilde|cedil);/gi, '$1')
+            .replace(/&[a-z0-9#]+;/gi, '')
+            .normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-+|-+$/g, '');
+    }
+
+    eleventyConfig.addTransform("studyBlockSync", function(content) {
+        const outputPath = (this.page && this.page.outputPath) || this.outputPath || '';
+        const inputPath  = (this.page && this.page.inputPath) || this.inputPath || '';
+        if (!outputPath || !outputPath.endsWith('.html') || !inputPath) return content;
+        if (!/\.(njk|md|html)$/.test(inputPath)) return content;
+
+        const fm = studyFrontMatter(inputPath);
+        if (!fm || fm.layout !== 'layouts/study.njk') return content;
+        const sync = !!(fm.narration && fm.narrationTimestamps);
+        const toc  = fm.toc === true;
+        if (!sync && !toc) return content;
+
+        // Mask <script>/<style> across the document (restored byte-for-byte).
+        const masked = [];
+        const doc = content.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, function(block) {
+            masked.push(block);
+            return ` WOP_SMASK_${masked.length - 1} `;
+        });
+
+        // Find div[data-pagefind-body] and its own closing </div>.
+        const open = /<div\b[^>]*\bdata-pagefind-body\b[^>]*>/.exec(doc);
+        if (!open) return content;
+        const start = open.index + open[0].length;
+        const divRe = /<div\b[^>]*>|<\/div\s*>/g;
+        divRe.lastIndex = start;
+        let depth = 1, end = -1, dm;
+        while ((dm = divRe.exec(doc))) {
+            depth += dm[0].charAt(1) === '/' ? -1 : 1;
+            if (depth === 0) { end = dm.index; break; }
+        }
+        if (end < 0) return content;
+
+        let inner = doc.slice(start, end);
+
+        if (sync) {
+            let counter = 0;
+            inner = inner.replace(/<(h2|h3|p|li|div)\b([^>]*)>/g, function(full, tag, attrs) {
+                if (tag === 'div' && !/\bclass\s*=\s*["'][^"']*\bstudy-scripture-block\b/.test(attrs)) {
+                    return full;
+                }
+                const idx = counter++;
+                let a = attrs || '';
+                if (/\bclass\s*=\s*["']/.test(a)) {
+                    a = a.replace(/\bclass\s*=\s*["']/, function(cm) { return cm + 'sync-para '; });
+                } else {
+                    a = ' class="sync-para"' + a;
+                }
+                return `<${tag}${a} data-paragraph="${idx}">`;
+            });
+        }
+
+        let tocHtml = null;
+        if (toc) {
+            const usedIds = new Set();
+            doc.replace(/\bid\s*=\s*["']([^"']+)["']/g, function(m, id) { usedIds.add(id); return m; });
+
+            // Group boundaries: offsets in `inner` of each group's `from` id.
+            const groups = (Array.isArray(fm.tocGroups) && fm.tocGroups.length ? fm.tocGroups : [{ label: '' }])
+                .map(function(g) {
+                    let at = 0;
+                    if (g.from) {
+                        const gm = new RegExp('\\bid\\s*=\\s*["\']' + String(g.from).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '["\']').exec(inner);
+                        at = gm ? gm.index : Infinity;
+                    }
+                    return { label: g.label || '', at: at, items: [] };
+                });
+
+            inner = inner.replace(/<(h2|h3)\b([^>]*)>([\s\S]*?)<\/\1\s*>/g, function(full, tag, attrs, body, offset) {
+                let a = attrs || '';
+                const idm = /\bid\s*=\s*["']([^"']+)["']/.exec(a);
+                let id;
+                if (idm) {
+                    id = idm[1];
+                } else {
+                    const base = 'h-' + (slugifyHeading(body) || 'section');
+                    id = base;
+                    for (let n = 2; usedIds.has(id); n++) id = base + '-' + n;
+                    usedIds.add(id);
+                    a = a + ` id="${id}"`;
+                }
+                const pm = /\bdata-paragraph="(\d+)"/.exec(a);
+                const text = body.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+                let g = groups[0];
+                for (let i = 0; i < groups.length; i++) if (offset >= groups[i].at) g = groups[i];
+                g.items.push({ level: tag, id: id, text: text, block: pm ? pm[1] : null });
+                return `<${tag}${a}>${body}</${tag}>`;
+            });
+
+            const link = function(it, sub) {
+                return `<a href="#${it.id}" class="an-link uth-toc-link${sub ? ' uth-toc-link--sub' : ''} study-toc-link"` +
+                    (it.block !== null ? ` data-block="${it.block}"` : '') + `>${it.text}</a>`;
+            };
+            // Two levels: each H2 with the H3s that follow it nested beneath.
+            const build = function(items) {
+                let out = '';
+                for (let i = 0; i < items.length; i++) {
+                    const it = items[i];
+                    if (it.level === 'h3') { out += `<li>${link(it, true)}</li>`; continue; }
+                    out += `<li>${link(it, false)}`;
+                    let subs = '';
+                    while (i + 1 < items.length && items[i + 1].level === 'h3') {
+                        i++;
+                        subs += `<li>${link(items[i], true)}</li>`;
+                    }
+                    if (subs) out += `<ul class="an-drawer-list uth-toc-sub">${subs}</ul>`;
+                    out += '</li>';
+                }
+                return out;
+            };
+
+            const nonEmpty = groups.filter(function(g) { return g.items.length; });
+            if (nonEmpty.length === 1 && !nonEmpty[0].label) {
+                tocHtml = build(nonEmpty[0].items);
+            } else {
+                tocHtml = nonEmpty.map(function(g, gi) {
+                    const gid = `study-toc-g${gi + 1}`;
+                    return `<li class="study-toc-group"><span class="study-toc-group-label" id="${gid}">${g.label}</span>` +
+                        `<ul class="an-drawer-list study-toc-group-list" aria-labelledby="${gid}">${build(g.items)}</ul></li>`;
+                }).join('');
+            }
+        }
+
+        let out = doc.slice(0, start) + inner + doc.slice(end);
+        if (tocHtml !== null) {
+            out = out.replace(/(<ul\b[^>]*\bdata-study-toc\b[^>]*>)(<\/ul>)/, function(m, a, b) {
+                return a + tocHtml + b;
+            });
+        }
+
+        for (let i = 0; i < masked.length; i++) {
+            out = out.split(` WOP_SMASK_${i} `).join(masked[i]);
+        }
+        return out;
+    });
+
+    // =========================================
     // HELPER FUNCTIONS
     // =========================================
     

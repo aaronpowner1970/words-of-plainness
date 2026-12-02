@@ -314,3 +314,26 @@
         padding: 0.25rem 0.45rem;
     }
 }
+
+/* ── Read-along sync (narrationTimestamps) ──────────────── */
+/* Same treatment as chapter pages (.sync-para in chapter.css).
+   js/audio-sync.js adds .highlighted to the block being read and
+   .clickable only to blocks that have a narration time. */
+.sync-para {
+    transition: background-color 0.3s ease;
+}
+.sync-para.highlighted {
+    background-color: rgba(196, 148, 58, 0.12);
+    border-radius: 3px;
+}
+.sync-para.clickable {
+    cursor: pointer;
+}
+.sync-para.clickable:hover {
+    background-color: rgba(196, 148, 58, 0.08);
+}
+@media (prefers-reduced-motion: reduce) {
+    .sync-para {
+        transition: none;
+    }
+}
