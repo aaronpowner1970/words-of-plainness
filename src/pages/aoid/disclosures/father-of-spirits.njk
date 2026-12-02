@@ -15,7 +15,8 @@
     gates: "met (G3 read as not applying to adherent estimates required by codex B4)",
     scoredBy: "Chat (CHAT-AOID2-18a)",
     scoredOn: "2026-10-09",
-    revised: "row, count and terminology wording revised 11 Oct 2026 (CHAT-AOID2-22a), not rescored"
+    revised: "row, count and terminology wording revised 11 Oct 2026 (CHAT-AOID2-22a), not rescored",
+    headcountRevised: "head-count cells sourced 2 Dec 2026 (CODE-AOID2-149, AOID2-HEADCOUNT-DATED-ONLY); scored for this change by Chat (CHAT-AOID2-148a): gates met, criterion 6 strengthened"
   },
   // The disclosure text is read and rendered at build time by src/_data/aoidDisclosures.js
   // (the same reader the Article tabs use), so later source edits flow through.
@@ -45,7 +46,7 @@
 .disc-correction p { margin: 0; }
 </style>
 
-<div class="disc">
+<div class="disc" data-pagefind-body>
 {{ aoidDisclosures.fatherOfSpirits.standalone.body | safe }}
 
 <details class="disc-record">

@@ -14,7 +14,8 @@
     gaps: [1, 5, 9],
     gates: "met (G3 read as not applying to the adherent estimates codex B4 requires)",
     scoredBy: "Chat (CHAT-AOID2-18a)",
-    scoredOn: "2026-10-09"
+    scoredOn: "2026-10-09",
+    headcountRevised: "head-count cells sourced 2 Dec 2026 (CODE-AOID2-149, AOID2-HEADCOUNT-DATED-ONLY); scored for this change by Chat (CHAT-AOID2-148a): gates met, criterion 6 strengthened"
   },
   // The disclosure text is read and rendered at build time by src/_data/aoidDisclosures.js
   // (the same reader the Article tabs use), so later source edits flow through.
@@ -44,7 +45,7 @@
 .disc-correction p { margin: 0; }
 </style>
 
-<div class="disc">
+<div class="disc" data-pagefind-body>
 {{ aoidDisclosures.sexualHoliness.standalone.body | safe }}
 
 <details class="disc-record">
