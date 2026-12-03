@@ -41,6 +41,10 @@ A church that has never adopted a text on a question has not rejected it. "No po
 
 A family is made up of many churches, and they do not all adopt texts on every question. The churches that have spoken decide for the family. So "taught" means that at least one church of the family teaches it in an adopted text, and no church of the family was found to teach otherwise. The reverse also holds: one church's adopted text can divide a whole family. Every disclosure names the churches whose texts decided a family, and says that the others were silent or not read.
 
+### What is left open is not set aside
+
+Each teaching is set down only as far as the traditions confess it together. What it leaves open, each tradition fills in its own house. Leaving a question open is not leave to ignore, explain away or make small anything Christ did as our example, taught in plain words, or taught through His parables. His example and His words stand as He gave them: "Whosoever heareth these sayings of mine, and doeth them, I will liken him unto a wise man, which built his house upon a rock" ([Matthew 7:24](https://www.churchofjesuschrist.org/study/scriptures/nt/matt/7?lang=eng&id=p24#p24)). So every church and every believer, our own included, is asked to examine their own doctrine, pray sincerely for wisdom, and follow the Spirit of God. We offer this as an invitation, never as a demand, and we will not soften it.
+
 ### When a teaching falls short
 
 A few teachings fall short of thirteen and are kept anyway, because the Article's own witness rests on them. They are marked with a dagger (†) and set down as biblically anchored witness rather than as common ground. Each has its own disclosure that shows the count and explains it.
@@ -102,7 +106,7 @@ Scorer: Claude (Chat), CHAT-AOID2-48a. Date: 19 Oct 2026, 19:10 ET. Scored: the 
 ## AMENDMENTS v2: APPROVED by Aaron 19 Oct 2026, 19:13 ET ("Approve the amendments"), after reviewing them in place in Chat's highlighted mockup. A1-A6 are BUILD TEXT in the positions given; A2 stays after "In short" as placed. Re-score on the built page before deploy.
 
 **A1. Before "In short" (criteria 1, 7):**
-> **Start with one teaching.** Article 2 says that God is the Father of our spirits (Hebrews 12:9). Of sixteen Christian traditions, seven teach it in their own adopted texts, none teaches otherwise, five have adopted no text on it either way, and four are still being confirmed. Before reading on, decide for yourself: is that a teaching Christians share, or one they dispute? Hold your answer. The rest of this page explains how we answered it.
+> **Start with one teaching.** Article 2 says that God is the Father of our spirits ([Hebrews 12:9](https://www.churchofjesuschrist.org/study/scriptures/nt/heb/12?lang=eng&id=p9#p9)). Of sixteen Christian traditions, seven teach it in their own adopted texts, none teaches otherwise, five have adopted no text on it either way, and four are still being confirmed. Before reading on, decide for yourself: is that a teaching Christians share, or one they dispute? Hold your answer. The rest of this page explains how we answered it.
 
 **A2. After "In short" (criterion 9):**
 > **What this page asks of you.** To read a count the way we did: asking what each number measures, and what it cannot.
@@ -116,7 +120,7 @@ Scorer: Claude (Chat), CHAT-AOID2-48a. Date: 19 Oct 2026, 19:10 ET. Scored: the 
 **A5. New section after "How quotations were checked" (criterion 8):**
 > ### What a count cannot tell you
 >
-> A count tells you what churches have confessed in their adopted texts. It cannot tell you whether a teaching is true. That witness comes another way: "If any of you lack wisdom, let him ask of God" (James 1:5). We keep the two apart, and we invite you to do the same: let the record say what it says, and seek God's witness for yourself.
+> A count tells you what churches have confessed in their adopted texts. It cannot tell you whether a teaching is true. That witness comes another way: "If any of you lack wisdom, let him ask of God" ([James 1:5](https://www.churchofjesuschrist.org/study/scriptures/nt/james/1?lang=eng&id=p5#p5)). We keep the two apart, and we invite you to do the same: let the record say what it says, and seek God's witness for yourself.
 
 **A6 (G1 recommendation).** Link *The Living Tree of Christ-Believing Traditions* to its page on the site.
 

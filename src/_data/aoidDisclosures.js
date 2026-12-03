@@ -52,6 +52,53 @@ const SOURCES = {
   sexualHoliness: { code: 'A11', file: 'WoP_AOID2_SexualHoliness_Disclosure_Final_20261002.md' },
 };
 
+// AOID2 step 160, ruling AOID2-160-DISCLOSURE-GATING (step 372, 2 Dec 2026): with the switch ON, one approved passage is
+// set into Part 2 of each disclosure (Drafts F and G of step 159). The wording lives in its own Second Edition content
+// file, read here and never written into this code. Each passage goes in one space after the text on its "After:" line,
+// which must occur exactly once in the source, and in Part 2; a "Before:" line, where given, must follow the anchor, and
+// where none is given the anchor must end its paragraph. Anything else stops the build. With the switch OFF the file is
+// not read and the sources render as they are (both standalone pages are live).
+const ADDITIONS = 'data-sources/aoid/second-edition/WoP_AOID2_Step160_DisclosureAdditions_20261202.md';
+function readAdditions() {
+  const lines = fs.readFileSync(path.join(process.cwd(), ADDITIONS), 'utf8').replace(/\r\n/g, '\n').split('\n');
+  const out = {};
+  Object.keys(SOURCES).forEach((name) => {
+    const fail = (m) => { throw new Error('disclosure ' + name + ': Second Edition addition: ' + m); };
+    const i = lines.findIndex((l) => l === '## ' + name);
+    if (i < 0 || lines.lastIndexOf('## ' + name) !== i) fail('expected exactly one "## ' + name + '" section in ' + ADDITIONS);
+    let j = i + 1;
+    while (j < lines.length && !/^## /.test(lines[j])) j++;
+    const sec = lines.slice(i + 1, j);
+    const field = (key, required) => {
+      const hit = sec.filter((l) => l.startsWith(key + ': ')).map((l) => l.slice(key.length + 2));
+      if (hit.length > 1 || (required && hit.length !== 1)) fail('expected ' + (required ? 'exactly one' : 'at most one') + ' "' + key + ':" line, found ' + hit.length);
+      return hit[0];
+    };
+    if (field('Source', true) !== SOURCES[name].file) fail('its Source line does not name ' + SOURCES[name].file);
+    const text = sec.filter((l) => l.startsWith('> ')).map((l) => l.slice(2));
+    if (text.length !== 1) fail('expected exactly one quoted passage, found ' + text.length);
+    out[name] = { after: field('After', true), before: field('Before', false), text: text[0] };
+  });
+  return out;
+}
+const ADD = on ? readAdditions() : null;
+function addSecondEdition(name, src) {
+  if (!ADD) return src;
+  const a = ADD[name];
+  const fail = (m) => { throw new Error('disclosure ' + name + ': Second Edition addition: ' + m); };
+  const n = src.split(a.after).length - 1;
+  if (n !== 1) fail('anchor expected exactly once, found ' + n + ': "' + a.after + '"');
+  const at = src.indexOf(a.after) + a.after.length;
+  const p2 = src.search(/^## Part 2\. /m);
+  const p3 = src.search(/^## Part 3\. /m);
+  if (p2 < 0 || p3 < 0 || at < p2 || at > p3) fail('the anchor is not in Part 2');
+  const rest = src.slice(at);
+  if (a.before !== undefined ? !rest.startsWith(' ' + a.before) : !rest.startsWith('\n')) {
+    fail(a.before !== undefined ? 'the anchor is not followed by "' + a.before + '"' : 'the anchor does not end its paragraph');
+  }
+  return src.slice(0, at) + ' ' + a.text + rest;
+}
+
 // The one copy of the correction line (was typed in each standalone page).
 const CORRECTION_HTML = 'If you belong to one of these traditions and believe we have misread its teaching, please <a href="/connect/#contact">tell us</a>, and name the adopted text we should read.';
 
@@ -157,7 +204,7 @@ function stripHtml(t) {
 }
 
 function build(name, spec) {
-  const src = termFor(fs.readFileSync(path.join(process.cwd(), DIR, spec.file), 'utf8').replace(/\r\n/g, '\n'));
+  const src = addSecondEdition(name, termFor(fs.readFileSync(path.join(process.cwd(), DIR, spec.file), 'utf8').replace(/\r\n/g, '\n')));
   const lines = src.split('\n');
   const at = (re, from) => {
     for (let i = from || 0; i < lines.length; i++) if (re.test(lines[i])) return i;

@@ -46,7 +46,7 @@ Session CHAT-AOID2-48a, 19 Oct 2026. Ledger row 1A.9 (Gate 1 criterion 5, AOID2-
 ### How the Articles are now shown
 
 - **Three tabs on every Article:** Declaration (the Article itself, with its sources a click away), Disclosure (how we hold it and how it was measured), and Record (the research behind the counts, where an Article has one).
-- **Plain commentary.** The commentary on each measured teaching now opens by saying exactly what the Article claims, and what it leaves to each tradition to fill in its own house. Biblical sources were added throughout.
+- **Plain commentary.** The commentary on each measured teaching now opens by saying exactly what the Article claims, and what it leaves to each tradition to fill in its own house. Beside what is left open, Christ's example and His words are kept standing, and every church and every believer, our own included, is asked to examine their own doctrine, pray sincerely for wisdom, and follow the Spirit of God. Biblical sources were added throughout.
 - **How this was measured.** A short link under each measured teaching leads to the account of the method.
 - [PENDING, step 89] **The count beside each teaching:** taught in so many, contradicted in so many, no position in so many, of sixteen.
 - **Two disclosures in full,** for the two teachings kept as witness: *Of the Father of Spirits* and *Sexual Holiness*.

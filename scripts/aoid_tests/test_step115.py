@@ -199,7 +199,8 @@ def test_a14_l1_notes_are_spread_one_per_span():
     floor = paras("s1")[0]
     assert floor.startswith("The Article confesses only what Matthew 22:36-40 confesses")
     assert paras("s1") == [floor, n2]
-    assert paras("s2") == [floor, n1]
+    # AOID2-160-PINNED-TESTS (step 374, S1): the approved A14 s2 addition (step 159, E118) continues Note 1, joined with one space.
+    assert paras("s2") == [floor, n1 + " " + "Whether loving yourself rightly is a duty, your church may teach. Loving your neighbour as yourself is not left open. Ask God to show you both."]
     assert paras("s3") == [floor, n3]
     assert paras("s4") == [floor] and paras("s5") == [floor]
 

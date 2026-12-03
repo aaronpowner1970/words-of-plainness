@@ -6,10 +6,14 @@
    with it OFF this module is { on: false } and nothing here reaches a page.
 
    Builds three things, all from approved wording read at build time, never retyped.
-   data-sources/aoid/second-edition/ holds byte-identical copies of
-     wop-scratch/WoP_AOID2_Step89_ChangeLog_Draft_v1_20261019.md
-     wop-scratch/WoP_AOID2_Step89_MethodAccount_Draft_v1_20261019.md
-     wop-scratch/WoP_AOID2_Step89_Stage1Disclosures_Draft_v1_20261019.md
+   The master text is the three Step 89 files in data-sources/aoid/second-edition/
+   (ruling AOID2-160-STEP89-COPIES, step 372, 2 Dec 2026):
+     WoP_AOID2_Step89_ChangeLog_Draft_v1_20261019.md
+     WoP_AOID2_Step89_MethodAccount_Draft_v1_20261019.md
+     WoP_AOID2_Step89_Stage1Disclosures_Draft_v1_20261019.md
+   Approved changes are made in these files (AOID2 step 160 made the first). The wop-scratch
+   drafts of the same names, of which these began as byte-identical copies, are the historical
+   record of what Step 89 first approved; they are not edited, and nothing here reads them.
 
    changeLog   "What Changed in the Second Edition" with AMENDMENTS v2 A1-A5 and AMENDMENTS v3 B1-B5 applied (CODE-AOID2-49).
    method      "How These Articles Were Measured" with AMENDMENTS A1-A5 and A7 applied in the
