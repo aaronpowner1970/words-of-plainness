@@ -12,9 +12,9 @@
  * (/chat/video-NN/ and /articles/video-NN/), counts the page's words exactly as
  * aoid-video.js does, and compares the count with the timing's.
  *
- *   Switch OFF (production)  any mismatch exits 1, naming the page, both counts and the two remedies.
- *   Switch ON  (WOP_AOID2_SECOND_EDITION=1)  mismatches are printed and the run exits 0: several
- *                            films are known to disagree until they are re-recorded at Gate 2.
+ *   Both editions, switch OFF (production) and switch ON (WOP_AOID2_SECOND_EDITION=1): a mismatch
+ *   or a missing timing exits 1, naming the page, both counts, the two remedies and the edition
+ *   (ruling AOID2-FILM-GUARD-SWITCH-ON, option 1; AOID2 step 244).
  *
  * The word rule is NOT restated here: WORD_RE is read out of aoid-video.js itself. The element
  * selection (".article-body > p:not(.article-footnote)" inside the page's article element) is
@@ -154,9 +154,9 @@ console.log('aoid-verify-film-timing: ' + pages.length + ' film pages checked in
   rows.filter((r) => r.status === 'ok').length + ' match, ' + bad.length + ' mismatch, ' +
   rows.filter((r) => r.status === 'skip').length + ' skipped. Switch ' + (OFF ? 'OFF' : 'ON') + '.');
 
-if (bad.length && OFF) {
-  console.error('aoid-verify-film-timing: FAILED (switch OFF: every film page must match its timing).');
+if (bad.length) {
+  console.error('aoid-verify-film-timing: FAILED (' + (OFF ? 'production build, switch OFF' : 'Second Edition build, switch ON') +
+    ': every film page must match its timing).');
   process.exit(1);
 }
-if (bad.length) console.log('aoid-verify-film-timing: switch ON, mismatches reported only (known until Gate 2 re-records the films).');
-else console.log('aoid-verify-film-timing: PASS');
+console.log('aoid-verify-film-timing: PASS');
