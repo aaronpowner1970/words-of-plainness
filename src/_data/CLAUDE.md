@@ -14,19 +14,9 @@ update this file in the same session. A stale state file is worse than none,
 because it gets obeyed. `chapter-status.yaml` and `infrastructure.yaml` are the
 companion YAML files in the same governance layer.
 
-## apparatusData: .js builder → .json artifact (does NOT auto-regenerate)
-`apparatusData.js` is the builder; `apparatusData.json` is the emitted artifact the
-site actually reads. **Eleventy does not re-run the builder on every build in a way
-that refreshes the committed JSON** — after editing `apparatusData.js` (or the
-underlying AoID cluster data it draws from), you must regenerate and commit the
-JSON, or the deployed citation apparatus will be stale.
+## apparatusData.json is the source of record (no builder)
 
-Regenerate with:
-```
-node -e "const b=require('./src/_data/apparatusData.js');const fs=require('fs');const d=b();fs.writeFileSync('./src/_data/apparatusData.json',JSON.stringify(d,null,2)+'\n');console.log('regen ok',Object.keys(d).length,'articles')"
-```
-Then commit `apparatusData.json` alongside the source change. Verify the deployed
-`/articles/` page after push.
+`apparatusData.json` holds every Article's apparatus (A01–A14, with the First and Second Edition marker fields) and is edited directly; nothing generates it. `apparatusShown.js` reads it (`require('./apparatusData.json')`) and derives the apparatus for each edition, which `/articles/apparatus.json` and the film and chat pages carry. The YAML loaders `apparatusData.js` and `articles_apparatus.js` were retired at AOID2 step 244 (CODE-AOID2-154): their YAML directory no longer existed, they returned `{}` on every build, and no page read their output. Do not bring back a regenerate-from-YAML step: the loader knew only A01–A13 and emitted none of the edition marker fields, so regenerating would lose A14 and every `*_first_edition` / `second_edition` value. After editing the JSON, run `npm run aoid:floors` and the `scripts/aoid_tests` suite, and verify the deployed `/articles/` page after push.
 
 ## creation_citations.json is compact single-line JSON
 The 135-span creation apparatus (`/creation/`) reads `creation_citations.json`,

@@ -151,7 +151,9 @@ for (const r of bad) {
   }
 }
 console.log('aoid-verify-film-timing: ' + pages.length + ' film pages checked in ' + buildDir + '; ' +
-  rows.filter((r) => r.status === 'ok').length + ' match, ' + bad.length + ' mismatch, ' +
+  rows.filter((r) => r.status === 'ok').length + ' match, ' +
+  rows.filter((r) => r.status === 'mismatch').length + ' mismatch, ' +
+  rows.filter((r) => r.status === 'notiming').length + ' no timing, ' +
   rows.filter((r) => r.status === 'skip').length + ' skipped. Switch ' + (OFF ? 'OFF' : 'ON') + '.');
 
 if (bad.length) {

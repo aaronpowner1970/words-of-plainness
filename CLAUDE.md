@@ -73,9 +73,7 @@ breaking change that warrants staging review.
 - **git** — run in Claude Code. (wop-shell git times out at the 4-minute MCP cap.)
 - **python / npx / wrangler** — run in Claude Code. (Not reliably on the wop-shell
   subshell PATH.)
-- **`apparatusData.json` does NOT auto-regenerate on build.** After editing
-  `src/_data/apparatusData.js`, regenerate the JSON and commit it, or the
-  deployed apparatus will be stale. See `src/_data/CLAUDE.md`.
+- **`src/_data/apparatusData.json` is the apparatus source of record**, edited directly; there is no builder (the YAML loader was retired at AOID2 step 244). `apparatusShown.js` derives each edition's apparatus from it. See `src/_data/CLAUDE.md`.
 - Git commands as separate single-line entries — never chained with `&&`
   (triggers encoding errors).
 
