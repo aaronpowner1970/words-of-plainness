@@ -34,38 +34,912 @@ audio:
         label: "Contemporary Christian"
         duration: "6:03"
       - file: "06_03_I_Have_Tasted_the_Light_Classical_Duet.mp3"
-        lyricsSameAs: 06_01_I_Have_Tasted_the_Light_Sacred_Americana
         lyricsUrl: /assets/lyrics/06_03_I_Have_Tasted_the_Light_Classical_Duet.vtt
+        lyrics: |
+          <p class="section"><strong>[Opening]</strong></p>
+          <p class="verse">I was standing at the edge of something<br>
+          When the questions finally stopped<br>
+          And the silence wasn't empty<br>
+          It was full of what I'd lost</p>
+
+          <p class="verse">I had nothing left to offer<br>
+          But a willingness to fall<br>
+          And the arms that caught me whispered:<br>
+          "Child—this is what I made you for"</p>
+
+          <p class="section"><strong>[Verse 1]</strong></p>
+          <p class="verse">I used to think that faith meant certainty<br>
+          That knowing was enough<br>
+          But even demons believe in Him<br>
+          And they tremble at the truth</p>
+
+          <p class="verse">It wasn't facts that finally freed me<br>
+          It was falling to my knees<br>
+          It was opening these hands I'd clenched so tight<br>
+          And letting myself breathe</p>
+
+          <p class="section"><strong>[Pre-Chorus]</strong></p>
+          <p class="verse">What I thought was strength was prison<br>
+          What I thought was loss is gain<br>
+          Every wall I built for safety<br>
+          Was the architecture of my chains</p>
+
+          <p class="section"><strong>[Chorus 1]</strong></p>
+          <p class="chorus"><em>I have tasted the Light<br>
+          Grace of the Living Son of God<br>
+          And my heart is full,<br>
+          my heart is full</em></p>
+
+          <p class="chorus"><em>His truth rises within me<br>
+          like the morning sun<br>
+          And it calls me to move<br>
+          Oh, it calls me to move</em></p>
+
+          <p class="chorus"><em>I will dance before the Lord<br>
+          With all the life He's given me<br>
+          I'll use these hands to bear His light<br>
+          Now I'm reborn. Now I'm free</em></p>
+
+          <p class="section"><strong>[Verse 2]</strong></p>
+          <p class="verse">The world looks just the same this morning<br>
+          But I swear these eyes are new<br>
+          Something ancient woke inside me<br>
+          Something deathless, something true</p>
+
+          <p class="verse">How do I explain this healing<br>
+          To a heart that's never broke?<br>
+          But the ones who've tasted know—<br>
+          The Spirit witnessed. Now I know.</p>
+
+          <p class="section"><strong>[Chorus 2]</strong></p>
+          <p class="chorus"><em>I have tasted the Light<br>
+          Grace of the Living Son of God<br>
+          And my heart is full,<br>
+          my heart is full</em></p>
+
+          <p class="chorus"><em>His truth rises within me<br>
+          like the morning sun<br>
+          And it calls me to move<br>
+          Oh, it calls me to move</em></p>
+
+          <p class="chorus"><em>I will dance before the Lord<br>
+          With all the life He's given me<br>
+          I'll use these hands to bear His light<br>
+          Now I'm reborn. Now I'm free</em></p>
+
+          <p class="section"><strong>[Verse 3]</strong></p>
+          <p class="verse">Like the woman at the well<br>
+          I ran to tell what I had found<br>
+          Not because my life was perfect—<br>
+          Because His mercy wore me down</p>
+
+          <p class="verse">We are not called to walk in silence<br>
+          We are not called to walk alone<br>
+          There's a family, there's a table<br>
+          There's a testimony—there's a home</p>
+
+          <p class="section"><strong>[Bridge]</strong></p>
+          <p class="verse">When the shadows press their questions<br>
+          And the old doubts claw their way<br>
+          I return to the moment<br>
+          When He spoke and night became day</p>
+
+          <p class="verse">What witness could be greater<br>
+          Than the peace He put in me?<br>
+          So I choose to remember—<br>
+          And the Light comes back to me</p>
+
+          <p class="section"><strong>[Interlude]</strong></p>
+          <p class="verse"><em>Come unto Him<br>
+          Learn of Him<br>
+          Believe in Him<br>
+          Follow Him<br>
+          Remember Him</em></p>
+
+          <p class="section"><strong>[Final Chorus]</strong></p>
+          <p class="chorus"><em>I have tasted the Light<br>
+          Grace of the Living Son of God<br>
+          And my heart is full,<br>
+          my heart is full!</em></p>
+
+          <p class="chorus"><em>His truth rises within me<br>
+          like the morning sun<br>
+          And it calls me to move<br>
+          Oh, it calls me to move!</em></p>
+
+          <p class="chorus"><em>I will dance before the Lord<br>
+          With all the life He's given me<br>
+          I'll use these hands to bear His light!<br>
+          Now I'm reborn. Now I'm free!</em></p>
+
+          <p class="section"><strong>[Outro]</strong></p>
+          <p class="verse"><em>Now I'm reborn... Now I'm free...</em></p>
+
+          <p class="verse"><em>I have tasted the Light</em></p>
+
+          <p class="verse"><em>I have tasted the Light...</em></p>
+
+          <p class="verse">In the name of Jesus Christ. Amen.</p>
+
+          <p class="verse">In the name of Jesus Christ. Amen.</p>
         label: "Classical Duet"
         duration: "6:25"
       - file: "06_04_I_Have_Tasted_the_Light_Soul_Worship.mp3"
-        lyricsSameAs: 06_01_I_Have_Tasted_the_Light_Sacred_Americana
         lyricsUrl: /assets/lyrics/06_04_I_Have_Tasted_the_Light_Soul_Worship.vtt
+        lyrics: |
+          <p class="section"><strong>[Opening]</strong></p>
+          <p class="verse">I was standing at the edge of something<br>
+          When the questions finally stopped<br>
+          And the silence wasn't empty<br>
+          It was full of what I'd lost</p>
+
+          <p class="verse">I had nothing left to offer<br>
+          But a willingness to fall<br>
+          And the arms that caught me whispered:<br>
+          "Child—this is what I made you for"</p>
+
+          <p class="section"><strong>[Verse 1]</strong></p>
+          <p class="verse">I used to think that faith meant certainty<br>
+          That knowing was enough<br>
+          But even demons believe in Him<br>
+          And they tremble at the truth</p>
+
+          <p class="verse">It wasn't facts that finally freed me<br>
+          It was falling to my knees<br>
+          It was opening these hands I'd clenched so tight<br>
+          And letting myself breathe</p>
+
+          <p class="section"><strong>[Pre-Chorus]</strong></p>
+          <p class="verse">What I thought was strength was prison<br>
+          What I thought was loss is gain<br>
+          Every wall I built for safety<br>
+          Was the architecture of my chains</p>
+
+          <p class="section"><strong>[Chorus 1]</strong></p>
+          <p class="chorus"><em>I have tasted the Light<br>
+          Grace of the Living Son of God<br>
+          And my heart is full,<br>
+          my heart is full</em></p>
+
+          <p class="chorus"><em>His truth rises within me<br>
+          like the morning sun<br>
+          And it calls me to move<br>
+          Oh, it calls me to move</em></p>
+
+          <p class="chorus"><em>I will dance before the Lord<br>
+          With all the life He's given me<br>
+          I'll use these hands to bear His light<br>
+          Now I'm reborn. Now I'm free</em></p>
+
+          <p class="section"><strong>[Verse 2]</strong></p>
+          <p class="verse">The world looks just the same this morning<br>
+          But I swear these eyes are new<br>
+          Something ancient woke inside me<br>
+          Something deathless, something true</p>
+
+          <p class="verse">How do I explain this healing<br>
+          To a heart that's never broke?<br>
+          But the ones who've tasted know—<br>
+          The Spirit witnessed. Now I know.</p>
+
+          <p class="section"><strong>[Chorus 2]</strong></p>
+          <p class="chorus"><em>I have tasted the Light<br>
+          Grace of the Living Son of God<br>
+          And my heart is full,<br>
+          my heart is full</em></p>
+
+          <p class="chorus"><em>His truth rises within me<br>
+          like the morning sun<br>
+          And it calls me to move<br>
+          Oh, it calls me to move</em></p>
+
+          <p class="chorus"><em>I will dance before the Lord<br>
+          With all the life He's given me<br>
+          I'll use these hands to bear His light<br>
+          Now I'm reborn. Now I'm free</em></p>
+
+          <p class="section"><strong>[Verse 3]</strong></p>
+          <p class="verse">Like the woman at the well<br>
+          I ran to tell what I had found<br>
+          Not because my life was perfect—<br>
+          Because His mercy wore me down</p>
+
+          <p class="verse">We are not called to walk in silence<br>
+          We are not called to walk alone<br>
+          There's a family, there's a table<br>
+          There's a testimony—there's a home</p>
+
+          <p class="section"><strong>[Bridge]</strong></p>
+          <p class="verse">When the shadows press their questions<br>
+          And the old doubts claw their way<br>
+          I return to the moment<br>
+          When He spoke and night became day</p>
+
+          <p class="verse">What witness could be greater<br>
+          Than the peace He put in me?<br>
+          So I choose to remember—<br>
+          And the Light comes back to me</p>
+
+          <p class="section"><strong>[Interlude]</strong></p>
+          <p class="verse"><em>Come unto Him<br>
+          Learn of Him<br>
+          Believe in Him<br>
+          Follow Him<br>
+          Remember Him</em></p>
+
+          <p class="section"><strong>[Final Chorus]</strong></p>
+          <p class="chorus"><em>I have tasted the Light<br>
+          Grace of the Living Son of God<br>
+          And my heart is full,<br>
+          my heart is full!</em></p>
+
+          <p class="chorus"><em>His truth rises within me<br>
+          like the morning sun<br>
+          And it calls me to move<br>
+          Oh, it calls me to move!</em></p>
+
+          <p class="chorus"><em>I will dance before the Lord<br>
+          With all the life He's given me<br>
+          I'll use these hands to bear His light!<br>
+          Now I'm reborn. Now I'm free!</em></p>
+
+          <p class="section"><strong>[Outro]</strong></p>
+          <p class="verse"><em>Now I'm reborn... Now I'm free...</em></p>
+
+          <p class="verse">(My heart is full, my heart is full)</p>
+
+          <p class="verse"><em>I have tasted the Light...</em></p>
+
+          <p class="verse">In the name of Jesus Christ. Amen.</p>
         label: "Soul Worship"
         duration: "5:00"
       - file: "06_05_I_Have_Tasted_the_Light_Broadway_Ballad.mp3"
-        lyricsSameAs: 06_01_I_Have_Tasted_the_Light_Sacred_Americana
         lyricsUrl: /assets/lyrics/06_05_I_Have_Tasted_the_Light_Broadway_Ballad.vtt
+        lyrics: |
+          <p class="section"><strong>[Opening]</strong></p>
+          <p class="verse">I was standing at the edge of something<br>
+          When the questions finally stopped<br>
+          And the silence wasn't empty<br>
+          It was full of what I'd lost</p>
+
+          <p class="verse">I had nothing left to offer<br>
+          But a willingness to fall<br>
+          And the arms that caught me whispered:<br>
+          "Child—this is what I made you for"</p>
+
+          <p class="section"><strong>[Verse 1]</strong></p>
+          <p class="verse">I used to think that faith meant certainty<br>
+          That knowing was enough<br>
+          But even demons believe in Him<br>
+          And they tremble at the truth</p>
+
+          <p class="verse">It wasn't facts that finally freed me<br>
+          It was falling to my knees<br>
+          It was opening these hands I'd clenched so tight<br>
+          And letting myself breathe</p>
+
+          <p class="section"><strong>[Pre-Chorus]</strong></p>
+          <p class="verse">What I thought was strength was prison<br>
+          What I thought was loss is gain<br>
+          Every wall I built for safety<br>
+          Was the architecture of my chains</p>
+
+          <p class="section"><strong>[Chorus 1]</strong></p>
+          <p class="chorus"><em>I have tasted the Light<br>
+          Grace of the Living Son of God<br>
+          And my heart is full,<br>
+          my heart is full</em></p>
+
+          <p class="chorus"><em>His truth rises within me<br>
+          like the morning sun<br>
+          And it calls me to move<br>
+          Oh, it calls me to move</em></p>
+
+          <p class="chorus"><em>I will dance before the Lord<br>
+          With all the life He's given me<br>
+          I'll use these hands to bear His light<br>
+          Now I'm reborn. Now I'm free</em></p>
+
+          <p class="section"><strong>[Verse 2]</strong></p>
+          <p class="verse">The world looks just the same this morning<br>
+          But I swear these eyes are new<br>
+          Something ancient woke inside me<br>
+          Something deathless, something true</p>
+
+          <p class="verse">How do I explain this healing<br>
+          To a heart that's never broke?<br>
+          But the ones who've tasted know—<br>
+          The Spirit witnessed. Now I know.</p>
+
+          <p class="section"><strong>[Chorus 2]</strong></p>
+          <p class="chorus"><em>I have tasted the Light<br>
+          Grace of the Living Son of God<br>
+          And my heart is full,<br>
+          my heart is full</em></p>
+
+          <p class="chorus"><em>His truth rises within me<br>
+          like the morning sun<br>
+          And it calls me to move<br>
+          Oh, it calls me to move</em></p>
+
+          <p class="chorus"><em>I will dance before the Lord<br>
+          With all the life He's given me<br>
+          I'll use these hands to bear His light<br>
+          Now I'm reborn. Now I'm free</em></p>
+
+          <p class="section"><strong>[Verse 3]</strong></p>
+          <p class="verse">Like the woman at the well<br>
+          I ran to tell what I had found<br>
+          Not because my life was perfect—<br>
+          Because His mercy wore me down</p>
+
+          <p class="verse">We are not called to walk in silence<br>
+          We are not called to walk alone<br>
+          There's a family, there's a table<br>
+          There's a testimony—there's a home</p>
+
+          <p class="section"><strong>[Bridge]</strong></p>
+          <p class="verse">When the shadows press their questions<br>
+          And the old doubts claw their way<br>
+          I return to the moment<br>
+          When He spoke and night became day</p>
+
+          <p class="verse">What witness could be greater<br>
+          Than the peace He put in me?<br>
+          So I choose to remember—<br>
+          And the Light comes back to me</p>
+
+          <p class="section"><strong>[Interlude]</strong></p>
+          <p class="verse"><em>Come unto Him<br>
+          Learn of Him<br>
+          Believe in Him<br>
+          Follow Him<br>
+          Remember Him</em></p>
+
+          <p class="section"><strong>[Final Chorus]</strong></p>
+          <p class="chorus"><em>I have tasted the Light<br>
+          Grace of the Living Son of God<br>
+          And my heart is full,<br>
+          my heart is full!</em></p>
+
+          <p class="chorus"><em>His truth rises within me<br>
+          like the morning sun<br>
+          And it calls me to move<br>
+          Oh, it calls me to move!</em></p>
+
+          <p class="chorus"><em>I will dance before the Lord<br>
+          With all the life He's given me<br>
+          I'll use these hands to bear His light!<br>
+          Now I'm reborn. Now I'm free!</em></p>
+
+          <p class="section"><strong>[Outro]</strong></p>
+          <p class="verse"><em>Now I'm reborn... Now I'm free...</em></p>
+
+          <p class="section"><strong>[Interlude]</strong></p>
+          <p class="verse"><em>Come unto Him<br>
+          Learn of Him<br>
+          Believe in Him<br>
+          Follow Him<br>
+          Remember Him</em></p>
+
+          <p class="section"><strong>[Outro]</strong></p>
+          <p class="verse">In the name of Jesus Christ. Amen.</p>
         label: "Broadway Ballad"
         duration: "6:05"
       - file: "06_06_I_Have_Tasted_the_Light_Americana_Folk.mp3"
-        lyricsSameAs: 06_01_I_Have_Tasted_the_Light_Sacred_Americana
         lyricsUrl: /assets/lyrics/06_06_I_Have_Tasted_the_Light_Americana_Folk.vtt
+        lyrics: |
+          <p class="section"><strong>[Opening]</strong></p>
+          <p class="verse">I was standing at the edge of something<br>
+          When the questions finally stopped<br>
+          And the silence wasn't empty<br>
+          It was full of what I'd lost</p>
+
+          <p class="verse">I had nothing left to offer<br>
+          But a willingness to fall<br>
+          And the arms that caught me whispered:<br>
+          "Child—this is what I made you for"</p>
+
+          <p class="section"><strong>[Verse 1]</strong></p>
+          <p class="verse">I used to think that faith meant certainty<br>
+          That knowing was enough<br>
+          But even demons believe in Him<br>
+          And they tremble at the truth</p>
+
+          <p class="verse">It wasn't facts that finally freed me<br>
+          It was falling to my knees<br>
+          It was opening these hands I'd clenched so tight<br>
+          And letting myself breathe</p>
+
+          <p class="section"><strong>[Pre-Chorus]</strong></p>
+          <p class="verse">What I thought was strength was prison<br>
+          What I thought was loss is gain<br>
+          Every wall I built for safety<br>
+          Was the architecture of my chains</p>
+
+          <p class="section"><strong>[Chorus 1]</strong></p>
+          <p class="chorus"><em>I have tasted the Light<br>
+          Grace of the Living Son of God<br>
+          And my heart is full,<br>
+          my heart is full</em></p>
+
+          <p class="chorus"><em>His truth rises within me<br>
+          like the morning sun<br>
+          And it calls me to move<br>
+          Oh, it calls me to move</em></p>
+
+          <p class="chorus"><em>I will dance before the Lord<br>
+          With all the life He's given me<br>
+          I'll use these hands to bear His light<br>
+          Now I'm reborn. Now I'm free</em></p>
+
+          <p class="section"><strong>[Verse 2]</strong></p>
+          <p class="verse">The world looks just the same this morning<br>
+          But I swear these eyes are new<br>
+          Something ancient woke inside me<br>
+          Something deathless, something true</p>
+
+          <p class="verse">How do I explain this healing<br>
+          To a heart that's never broke?<br>
+          But the ones who've tasted know—<br>
+          The Spirit witnessed. Now I know.</p>
+
+          <p class="section"><strong>[Chorus 2]</strong></p>
+          <p class="chorus"><em>I have tasted the Light<br>
+          Grace of the Living Son of God<br>
+          And my heart is full,<br>
+          my heart is full</em></p>
+
+          <p class="chorus"><em>His truth rises within me<br>
+          like the morning sun<br>
+          And it calls me to move<br>
+          Oh, it calls me to move</em></p>
+
+          <p class="chorus"><em>I will dance before the Lord<br>
+          With all the life He's given me<br>
+          I'll use these hands to bear His light<br>
+          Now I'm reborn. Now I'm free</em></p>
+
+          <p class="section"><strong>[Verse 3]</strong></p>
+          <p class="verse">Like the woman at the well<br>
+          I ran to tell what I had found<br>
+          Not because my life was perfect—<br>
+          Because His mercy wore me down</p>
+
+          <p class="verse">We are not called to walk in silence<br>
+          We are not called to walk alone<br>
+          There's a family, there's a table<br>
+          There's a testimony—there's a home</p>
+
+          <p class="section"><strong>[Bridge]</strong></p>
+          <p class="verse">When the shadows press their questions<br>
+          And the old doubts claw their way<br>
+          I return to the moment<br>
+          When He spoke and night became day</p>
+
+          <p class="verse">What witness could be greater<br>
+          Than the peace He put in me?<br>
+          So I choose to remember—<br>
+          And the Light comes back to me</p>
+
+          <p class="section"><strong>[Final Chorus]</strong></p>
+          <p class="chorus"><em>I have tasted the Light<br>
+          Grace of the Living Son of God<br>
+          And my heart is full,<br>
+          my heart is full!</em></p>
+
+          <p class="chorus"><em>His truth rises within me<br>
+          like the morning sun<br>
+          And it calls me to move<br>
+          Oh, it calls me to move!</em></p>
+
+          <p class="chorus"><em>I will dance before the Lord<br>
+          With all the life He's given me<br>
+          I'll use these hands to bear His light!<br>
+          Now I'm reborn. Now I'm free!</em></p>
+
+          <p class="section"><strong>[Outro]</strong></p>
+          <p class="verse"><em>Now I'm reborn... Now I'm free...</em></p>
+
+          <p class="section"><strong>[Interlude]</strong></p>
+          <p class="verse"><em>Come unto Him<br>
+          Learn of Him<br>
+          Believe in Him<br>
+          Follow Him<br>
+          Remember Him</em></p>
+
+          <p class="section"><strong>[Outro]</strong></p>
+          <p class="verse"><em>I have tasted the Light...</em></p>
+
+          <p class="verse">In the name of Jesus Christ. Amen.</p>
         label: "Americana Folk"
         duration: "6:29"
       - file: "06_07_I_Have_Tasted_the_Light_Contemplative_Worship_Female_Vocal.mp3"
-        lyricsSameAs: 06_01_I_Have_Tasted_the_Light_Sacred_Americana
         lyricsUrl: /assets/lyrics/06_07_I_Have_Tasted_the_Light_Contemplative_Worship_Female_Vocal.vtt
+        lyrics: |
+          <p class="section"><strong>[Opening]</strong></p>
+          <p class="verse">I was standing at the edge of something<br>
+          When the questions finally stopped<br>
+          And the silence wasn't empty<br>
+          It was full of what I'd lost</p>
+
+          <p class="verse">I had nothing left to offer<br>
+          But a willingness to fall<br>
+          And the arms that caught me whispered:<br>
+          "Child—this is what I made you for"</p>
+
+          <p class="section"><strong>[Verse 1]</strong></p>
+          <p class="verse">I used to think that faith meant certainty<br>
+          That knowing was enough<br>
+          But even demons believe in Him<br>
+          And they tremble at the truth</p>
+
+          <p class="verse">It wasn't facts that finally freed me<br>
+          It was falling to my knees<br>
+          It was opening these hands I'd clenched so tight<br>
+          And letting myself breathe</p>
+
+          <p class="section"><strong>[Pre-Chorus]</strong></p>
+          <p class="verse">What I thought was strength was prison<br>
+          What I thought was loss is gain<br>
+          Every wall I built for safety<br>
+          Was the architecture of my chains</p>
+
+          <p class="section"><strong>[Chorus 1]</strong></p>
+          <p class="chorus"><em>I have tasted the Light<br>
+          Grace of the Living Son of God<br>
+          And my heart is full,<br>
+          my heart is full</em></p>
+
+          <p class="chorus"><em>His truth rises within me<br>
+          like the morning sun<br>
+          And it calls me to move<br>
+          Oh, it calls me to move</em></p>
+
+          <p class="chorus"><em>I will dance before the Lord<br>
+          With all the life He's given me<br>
+          I'll use these hands to bear His light<br>
+          Now I'm reborn. Now I'm free</em></p>
+
+          <p class="section"><strong>[Verse 2]</strong></p>
+          <p class="verse">The world looks just the same this morning<br>
+          But I swear these eyes are new<br>
+          Something ancient woke inside me<br>
+          Something deathless, something true</p>
+
+          <p class="verse">How do I explain this healing<br>
+          To a heart that's never broke?<br>
+          But the ones who've tasted know—<br>
+          The Spirit witnessed. Now I know.</p>
+
+          <p class="section"><strong>[Chorus 2]</strong></p>
+          <p class="chorus"><em>I have tasted the Light<br>
+          Grace of the Living Son of God<br>
+          And my heart is full,<br>
+          my heart is full</em></p>
+
+          <p class="chorus"><em>His truth rises within me<br>
+          like the morning sun<br>
+          And it calls me to move<br>
+          Oh, it calls me to move</em></p>
+
+          <p class="chorus"><em>I will dance before the Lord<br>
+          With all the life He's given me<br>
+          I'll use these hands to bear His light<br>
+          Now I'm reborn. Now I'm free</em></p>
+
+          <p class="section"><strong>[Verse 3]</strong></p>
+          <p class="verse">Like the woman at the well<br>
+          I ran to tell what I had found<br>
+          Not because my life was perfect—<br>
+          Because His mercy wore me down</p>
+
+          <p class="verse">We are not called to walk in silence<br>
+          We are not called to walk alone<br>
+          There's a family, there's a table<br>
+          There's a testimony—there's a home</p>
+
+          <p class="section"><strong>[Bridge]</strong></p>
+          <p class="verse">When the shadows press their questions<br>
+          And the old doubts claw their way<br>
+          I return to the moment<br>
+          When He spoke and night became day</p>
+
+          <p class="verse">What witness could be greater<br>
+          Than the peace He put in me?<br>
+          So I choose to remember—<br>
+          And the Light comes back to me</p>
+
+          <p class="section"><strong>[Interlude]</strong></p>
+          <p class="verse"><em>Come unto Him<br>
+          Learn of Him<br>
+          Believe in Him<br>
+          Follow Him<br>
+          Remember Him</em></p>
+
+          <p class="section"><strong>[Final Chorus]</strong></p>
+          <p class="chorus"><em>I have tasted the Light<br>
+          Grace of the Living Son of God<br>
+          And my heart is full,<br>
+          my heart is full!</em></p>
+
+          <p class="chorus"><em>His truth rises within me<br>
+          like the morning sun<br>
+          And it calls me to move<br>
+          Oh, it calls me to move!</em></p>
+
+          <p class="chorus"><em>I will dance before the Lord<br>
+          With all the life He's given me<br>
+          I'll use these hands to bear His light!<br>
+          Now I'm reborn. Now I'm free!</em></p>
+
+          <p class="section"><strong>[Interlude]</strong></p>
+          <p class="verse"><em>Come unto Him<br>
+          Learn of Him<br>
+          Believe in Him<br>
+          Follow Him<br>
+          Remember Him</em></p>
+
+          <p class="section"><strong>[Outro]</strong></p>
+          <p class="verse"><em>I have tasted the Light...</em></p>
+
+          <p class="verse">In the name of Jesus Christ. Amen.</p>
         label: "Contemplative Worship — Female Vocal"
         duration: "5:18"
       - file: "06_08_I_Have_Tasted_the_Light_Classical_Duet_Female_Vocal.mp3"
-        lyricsSameAs: 06_01_I_Have_Tasted_the_Light_Sacred_Americana
         lyricsUrl: /assets/lyrics/06_08_I_Have_Tasted_the_Light_Classical_Duet_Female_Vocal.vtt
+        lyrics: |
+          <p class="section"><strong>[Opening]</strong></p>
+          <p class="verse">I was standing at the edge of something<br>
+          When the questions finally stopped<br>
+          And the silence wasn't empty<br>
+          It was full of what I'd lost</p>
+
+          <p class="verse">I had nothing left to offer<br>
+          But a willingness to fall<br>
+          And the arms that caught me whispered:<br>
+          "Child—this is what I made you for"</p>
+
+          <p class="section"><strong>[Verse 1]</strong></p>
+          <p class="verse">I used to think that faith meant certainty<br>
+          That knowing was enough<br>
+          But even demons believe in Him<br>
+          And they tremble at the truth</p>
+
+          <p class="verse">It wasn't facts that finally freed me<br>
+          It was falling to my knees<br>
+          It was opening these hands I'd clenched so tight<br>
+          And letting myself breathe</p>
+
+          <p class="section"><strong>[Pre-Chorus]</strong></p>
+          <p class="verse">What I thought was strength was prison<br>
+          What I thought was loss is gain<br>
+          Every wall I built for safety<br>
+          Was the architecture of my chains</p>
+
+          <p class="section"><strong>[Chorus 1]</strong></p>
+          <p class="chorus"><em>I have tasted the Light<br>
+          Grace of the Living Son of God<br>
+          And my heart is full,<br>
+          my heart is full</em></p>
+
+          <p class="chorus"><em>His truth rises within me<br>
+          like the morning sun<br>
+          And it calls me to move<br>
+          Oh, it calls me to move</em></p>
+
+          <p class="chorus"><em>I will dance before the Lord<br>
+          With all the life He's given me<br>
+          I'll use these hands to bear His light<br>
+          Now I'm reborn. Now I'm free</em></p>
+
+          <p class="section"><strong>[Verse 2]</strong></p>
+          <p class="verse">The world looks just the same this morning<br>
+          But I swear these eyes are new<br>
+          Something ancient woke inside me<br>
+          Something deathless, something true</p>
+
+          <p class="verse">How do I explain this healing<br>
+          To a heart that's never broke?<br>
+          But the ones who've tasted know—<br>
+          The Spirit witnessed. Now I know.</p>
+
+          <p class="section"><strong>[Chorus 2]</strong></p>
+          <p class="chorus"><em>I have tasted the Light<br>
+          Grace of the Living Son of God<br>
+          And my heart is full,<br>
+          my heart is full</em></p>
+
+          <p class="chorus"><em>His truth rises within me<br>
+          like the morning sun<br>
+          And it calls me to move<br>
+          Oh, it calls me to move</em></p>
+
+          <p class="chorus"><em>I will dance before the Lord<br>
+          With all the life He's given me<br>
+          I'll use these hands to bear His light<br>
+          Now I'm reborn. Now I'm free</em></p>
+
+          <p class="section"><strong>[Verse 3]</strong></p>
+          <p class="verse">Like the woman at the well<br>
+          I ran to tell what I had found<br>
+          Not because my life was perfect—<br>
+          Because His mercy wore me down</p>
+
+          <p class="verse">We are not called to walk in silence<br>
+          We are not called to walk alone<br>
+          There's a family, there's a table<br>
+          There's a testimony—there's a home</p>
+
+          <p class="section"><strong>[Bridge]</strong></p>
+          <p class="verse">When the shadows press their questions<br>
+          And the old doubts claw their way<br>
+          I return to the moment<br>
+          When He spoke and night became day</p>
+
+          <p class="verse">What witness could be greater<br>
+          Than the peace He put in me?<br>
+          So I choose to remember—<br>
+          And the Light comes back to me</p>
+
+          <p class="section"><strong>[Interlude]</strong></p>
+          <p class="verse"><em>Come unto Him<br>
+          Learn of Him<br>
+          Believe in Him<br>
+          Follow Him<br>
+          Remember Him</em></p>
+
+          <p class="section"><strong>[Final Chorus]</strong></p>
+          <p class="chorus"><em>I have tasted the Light<br>
+          Grace of the Living Son of God<br>
+          And my heart is full,<br>
+          my heart is full!</em></p>
+
+          <p class="chorus"><em>His truth rises within me<br>
+          like the morning sun<br>
+          And it calls me to move<br>
+          Oh, it calls me to move!</em></p>
+
+          <p class="chorus"><em>I will dance before the Lord<br>
+          With all the life He's given me<br>
+          I'll use these hands to bear His light!<br>
+          Now I'm reborn. Now I'm free!</em></p>
+
+          <p class="section"><strong>[Outro]</strong></p>
+          <p class="verse"><em>I have tasted the Light</em></p>
+
+          <p class="verse"><em>I have tasted the Light...</em></p>
+
+          <p class="verse">In the name of Jesus Christ. Amen.</p>
         label: "Classical Duet — Female Vocal"
         duration: "5:28"
       - file: "06_09_I_Have_Tasted_the_Light_Indie_Folk.mp3"
-        lyricsSameAs: 06_01_I_Have_Tasted_the_Light_Sacred_Americana
         lyricsUrl: /assets/lyrics/06_09_I_Have_Tasted_the_Light_Indie_Folk.vtt
+        lyrics: |
+          <p class="section"><strong>[Opening]</strong></p>
+          <p class="verse">I was standing at the edge of something<br>
+          When the questions finally stopped<br>
+          And the silence wasn't empty<br>
+          It was full of what I'd lost</p>
+
+          <p class="verse">I had nothing left to offer<br>
+          But a willingness to fall<br>
+          And the arms that caught me whispered:<br>
+          "Child—this is what I made you for"</p>
+
+          <p class="section"><strong>[Verse 1]</strong></p>
+          <p class="verse">I used to think that faith meant certainty<br>
+          That knowing was enough<br>
+          But even demons believe in Him<br>
+          And they tremble at the truth</p>
+
+          <p class="verse">It wasn't facts that finally freed me<br>
+          It was falling to my knees<br>
+          It was opening these hands I'd clenched so tight<br>
+          And letting myself breathe</p>
+
+          <p class="section"><strong>[Pre-Chorus]</strong></p>
+          <p class="verse">What I thought was strength was prison<br>
+          What I thought was loss is gain<br>
+          Every wall I built for safety<br>
+          Was the architecture of my chains</p>
+
+          <p class="section"><strong>[Chorus 1]</strong></p>
+          <p class="chorus"><em>I have tasted the Light<br>
+          Grace of the Living Son of God<br>
+          And my heart is full,<br>
+          my heart is full</em></p>
+
+          <p class="chorus"><em>His truth rises within me<br>
+          like the morning sun<br>
+          And it calls me to move<br>
+          Oh, it calls me to move</em></p>
+
+          <p class="chorus"><em>I will dance before the Lord<br>
+          With all the life He's given me<br>
+          I'll use these hands to bear His light<br>
+          Now I'm reborn. Now I'm free</em></p>
+
+          <p class="section"><strong>[Verse 2]</strong></p>
+          <p class="verse">The world looks just the same this morning<br>
+          But I swear these eyes are new<br>
+          Something ancient woke inside me<br>
+          Something deathless, something true</p>
+
+          <p class="verse">How do I explain this healing<br>
+          To a heart that's never broke?<br>
+          But the ones who've tasted know—<br>
+          The Spirit witnessed. Now I know.</p>
+
+          <p class="section"><strong>[Chorus 2]</strong></p>
+          <p class="chorus"><em>I have tasted the Light<br>
+          Grace of the Living Son of God<br>
+          And my heart is full,<br>
+          my heart is full</em></p>
+
+          <p class="chorus"><em>His truth rises within me<br>
+          like the morning sun<br>
+          And it calls me to move<br>
+          Oh, it calls me to move</em></p>
+
+          <p class="chorus"><em>I will dance before the Lord<br>
+          With all the life He's given me<br>
+          I'll use these hands to bear His light<br>
+          Now I'm reborn. Now I'm free</em></p>
+
+          <p class="section"><strong>[Verse 3]</strong></p>
+          <p class="verse">Like the woman at the well<br>
+          I ran to tell what I had found<br>
+          Not because my life was perfect—<br>
+          Because His mercy wore me down</p>
+
+          <p class="verse">We are not called to walk in silence<br>
+          We are not called to walk alone<br>
+          There's a family, there's a table<br>
+          There's a testimony—there's a home</p>
+
+          <p class="section"><strong>[Bridge]</strong></p>
+          <p class="verse">When the shadows press their questions<br>
+          And the old doubts claw their way<br>
+          I return to the moment<br>
+          When He spoke and night became day</p>
+
+          <p class="verse">What witness could be greater<br>
+          Than the peace He put in me?<br>
+          So I choose to remember—<br>
+          And the Light comes back to me</p>
+
+          <p class="section"><strong>[Interlude]</strong></p>
+          <p class="verse"><em>Come unto Him<br>
+          Learn of Him<br>
+          Believe in Him<br>
+          Follow Him<br>
+          Remember Him</em></p>
+
+          <p class="section"><strong>[Final Chorus]</strong></p>
+          <p class="chorus"><em>I have tasted the Light<br>
+          Grace of the Living Son of God<br>
+          And my heart is full,<br>
+          my heart is full!</em></p>
+
+          <p class="chorus"><em>His truth rises within me<br>
+          like the morning sun<br>
+          And it calls me to move<br>
+          Oh, it calls me to move!</em></p>
+
+          <p class="chorus"><em>I will dance before the Lord<br>
+          With all the life He's given me<br>
+          I'll use these hands to bear His light!<br>
+          Now I'm reborn. Now I'm free!</em></p>
+
+          <p class="section"><strong>[Outro]</strong></p>
+          <p class="verse"><em>Now I'm reborn... Now I'm free...</em></p>
+
+          <p class="verse">(My heart is full, my heart is full)</p>
+
+          <p class="verse"><em>I have tasted the Light...</em></p>
+
+          <p class="verse">In the name of Jesus Christ. Amen.</p>
         label: "Indie Folk"
         duration: "6:31"
 pdf: WoP_Ch06_Embrace_the_Savior.pdf
@@ -102,132 +976,132 @@ toc:
     title: The Invitation
 lyrics: |
   <p class="section"><strong>[Opening]</strong></p>
-  <p class="verse">I was standing at the edge of something
-  When the questions finally stopped
-  And the silence wasn't empty
+  <p class="verse">I was standing at the edge of something<br>
+  When the questions finally stopped<br>
+  And the silence wasn't empty<br>
   It was full of what I'd lost</p>
 
-  <p class="verse">I had nothing left to offer
-  But a willingness to fall
-  And the arms that caught me whispered:
+  <p class="verse">I had nothing left to offer<br>
+  But a willingness to fall<br>
+  And the arms that caught me whispered:<br>
   "Child—this is what I made you for"</p>
 
   <p class="section"><strong>[Verse 1]</strong></p>
-  <p class="verse">I used to think that faith meant certainty
-  That knowing was enough
-  But even demons believe in Him
+  <p class="verse">I used to think that faith meant certainty<br>
+  That knowing was enough<br>
+  But even demons believe in Him<br>
   And they tremble at the truth</p>
 
-  <p class="verse">It wasn't facts that finally freed me
-  It was falling to my knees
-  It was opening these hands I'd clenched so tight
+  <p class="verse">It wasn't facts that finally freed me<br>
+  It was falling to my knees<br>
+  It was opening these hands I'd clenched so tight<br>
   And letting myself breathe</p>
 
   <p class="section"><strong>[Pre-Chorus]</strong></p>
-  <p class="verse">What I thought was strength was prison
-  What I thought was loss is gain
-  Every wall I built for safety
+  <p class="verse">What I thought was strength was prison<br>
+  What I thought was loss is gain<br>
+  Every wall I built for safety<br>
   Was the architecture of my chains</p>
 
   <p class="section"><strong>[Chorus 1]</strong></p>
-  <p class="chorus"><em>I have tasted the Light
-  Grace of the Living Son of God
-  And my heart is full, my heart is full</em></p>
+  <p class="chorus"><em>I have tasted the Light<br>
+  Grace of the Living Son of God<br>
+  And my heart is full,<br>
+  my heart is full</em></p>
 
-  <p class="chorus"><em>His truth rises within me like the morning sun
-  And it calls me to move
+  <p class="chorus"><em>His truth rises within me<br>
+  like the morning sun<br>
+  And it calls me to move<br>
   Oh, it calls me to move</em></p>
 
-  <p class="chorus"><em>I will dance before the Lord
-  With all the life He's given me
-  I'll use these hands to bear His light</em></p>
-
-  <p class="chorus"><em>Now I'm reborn
-  Now I'm free</em></p>
+  <p class="chorus"><em>I will dance before the Lord<br>
+  With all the life He's given me<br>
+  I'll use these hands to bear His light<br>
+  Now I'm reborn. Now I'm free</em></p>
 
   <p class="section"><strong>[Verse 2]</strong></p>
-  <p class="verse">The world looks just the same this morning
-  But I swear these eyes are new
-  Something ancient woke inside me
+  <p class="verse">The world looks just the same this morning<br>
+  But I swear these eyes are new<br>
+  Something ancient woke inside me<br>
   Something deathless, something true</p>
 
-  <p class="verse">How do I explain this healing
-  To a heart that's never broke?
-  But the ones who've tasted know—
+  <p class="verse">How do I explain this healing<br>
+  To a heart that's never broke?<br>
+  But the ones who've tasted know—<br>
   The Spirit witnessed. Now I know.</p>
 
   <p class="section"><strong>[Chorus 2]</strong></p>
-  <p class="chorus"><em>I have tasted the Light
-  Grace of the Living Son of God
-  And my heart is full, my heart is full</em></p>
+  <p class="chorus"><em>I have tasted the Light<br>
+  Grace of the Living Son of God<br>
+  And my heart is full,<br>
+  my heart is full</em></p>
 
-  <p class="chorus"><em>His truth rises within me like the morning sun
-  And it calls me to move
+  <p class="chorus"><em>His truth rises within me<br>
+  like the morning sun<br>
+  And it calls me to move<br>
   Oh, it calls me to move</em></p>
 
-  <p class="chorus"><em>I will dance before the Lord
-  With all the life He's given me
-  I'll use these hands to bear His light</em></p>
-
-  <p class="chorus"><em>Now I'm reborn
-  Now I'm free</em></p>
+  <p class="chorus"><em>I will dance before the Lord<br>
+  With all the life He's given me<br>
+  I'll use these hands to bear His light<br>
+  Now I'm reborn. Now I'm free</em></p>
 
   <p class="section"><strong>[Verse 3]</strong></p>
-  <p class="verse">Like the woman at the well
-  I ran to tell what I had found
-  Not because my life was perfect—
+  <p class="verse">Like the woman at the well<br>
+  I ran to tell what I had found<br>
+  Not because my life was perfect—<br>
   Because His mercy wore me down</p>
 
-  <p class="verse">We are not called to walk in silence
-  We are not called to walk alone
-  There's a family, there's a table
+  <p class="verse">We are not called to walk in silence<br>
+  We are not called to walk alone<br>
+  There's a family, there's a table<br>
   There's a testimony—there's a home</p>
 
   <p class="section"><strong>[Bridge]</strong></p>
-  <p class="verse">When the shadows press their questions
-  And the old doubts claw their way
-  I return to the moment
+  <p class="verse">When the shadows press their questions<br>
+  And the old doubts claw their way<br>
+  I return to the moment<br>
   When He spoke and night became day</p>
 
-  <p class="verse">What witness could be greater
-  Than the peace He put in me?
-  So I choose to remember—
+  <p class="verse">What witness could be greater<br>
+  Than the peace He put in me?<br>
+  So I choose to remember—<br>
   And the Light comes back to me</p>
 
   <p class="section"><strong>[Interlude]</strong></p>
-  <p class="verse"><em>Come unto Him
-  Learn of Him
-  Believe in Him
-  Follow Him
+  <p class="verse"><em>Come unto Him<br>
+  Learn of Him<br>
+  Believe in Him<br>
+  Follow Him<br>
   Remember Him</em></p>
 
   <p class="section"><strong>[Final Chorus]</strong></p>
-  <p class="chorus"><em>I have tasted the Light
-  Grace of the Living Son of God
-  And my heart is full, my heart is full!</em></p>
+  <p class="chorus"><em>I have tasted the Light<br>
+  Grace of the Living Son of God<br>
+  And my heart is full,<br>
+  my heart is full!</em></p>
 
-  <p class="chorus"><em>His truth rises within me like the morning sun
-  And it calls me to move
+  <p class="chorus"><em>His truth rises within me<br>
+  like the morning sun<br>
+  And it calls me to move<br>
   Oh, it calls me to move!</em></p>
 
-  <p class="chorus"><em>I will dance before the Lord
-  With all the life He's given me
-  I'll use these hands to bear His light!</em></p>
-
-  <p class="chorus"><em>Now I'm reborn
-  Now I'm free!</em></p>
+  <p class="chorus"><em>I will dance before the Lord<br>
+  With all the life He's given me<br>
+  I'll use these hands to bear His light!<br>
+  Now I'm reborn. Now I'm free!</em></p>
 
   <p class="section"><strong>[Outro]</strong></p>
-  <p class="verse"><em>Now I'm reborn...
-  Now I'm free...</em></p>
+  <p class="verse"><em>Now I'm reborn... Now I'm free...</em></p>
 
-  <p class="verse"><em>I have tasted the Light</em>
-  (Grace of the Living Son of God)
-  <em>I have tasted the Light</em>
+  <p class="verse"><em>I have tasted the Light</em><br>
+  (Grace of the Living Son of God)<br>
+  <em>I have tasted the Light</em><br>
   (My heart is full, my heart is full)</p>
 
-  <p class="verse"><em>I have tasted the Light...</em>
-  In the name of Jesus Christ. Amen.</p>
+  <p class="verse"><em>I have tasted the Light...</em></p>
+
+  <p class="verse">In the name of Jesus Christ. Amen.</p>
 discordChannelId: "1463835929125978163"
 prevChapter:
   url: "/chapters/05-sincere-prayer/"
