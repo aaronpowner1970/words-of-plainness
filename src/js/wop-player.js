@@ -41,6 +41,14 @@
  *   • lyricsUrl null → renders lyricsHtml statically (no highlight).
  *   • lyricsOwn      → one quiet header line, "Lyrics as sung in this
  *                      arrangement".
+ *   • section labels → with a VTT, each bracketed label from lyricsHtml
+ *                      (<p class="section">) sits directly above the first
+ *                      cue line of its section, but only when the sheet's
+ *                      sung lines match the cues line for line by the
+ *                      validator's rule (sheetLabelsByCue below). Labels are
+ *                      headings, not cue lines: they never highlight and never
+ *                      move the cue-to-line mapping. No match: one plain list,
+ *                      as before. (Ruling MUSIC-DRAWER-SECTION-LABELS.)
  *
  * Auto-open: starting a track by a visitor gesture (title click, play
  * button, space bar, prev/next) opens the drawer when the arrangement has
@@ -645,7 +653,7 @@
             this.els.drawerNote.hidden = !(desc.isAlternate && desc.lyricsOwn);
 
             if (desc.lyricsUrl) {
-                this.attachVttTrack(desc.lyricsUrl);
+                this.attachVttTrack(desc.lyricsUrl, desc.lyricsHtml);
             } else if (desc.lyricsHtml) {
                 var wrap = document.createElement('div');
                 wrap.className = 'wp-static-lyrics';
@@ -659,7 +667,9 @@
             }
         },
 
-        attachVttTrack: function (vttUrl) {
+        // sheetHtml: this arrangement's lyricsHtml, read only for its section
+        // labels (renderVttLines). The cues alone still make the lines.
+        attachVttTrack: function (vttUrl, sheetHtml) {
             // <track> requires the audio element to be CORS-enabled ONLY when
             // the track src is cross-origin from the page. Same-origin VTTs
             // (shipped under /assets/lyrics/) work without CORS on either
@@ -675,7 +685,7 @@
 
             var self = this;
             t.addEventListener('load', function () {
-                self.renderVttLines(t.track);
+                self.renderVttLines(t.track, sheetHtml);
                 if (t.track) t.track.mode = 'hidden'; // fires cuechange without rendering native captions
                 if (t.track) {
                     t.track.addEventListener('cuechange', function () {
@@ -686,13 +696,27 @@
             // Some browsers won't fire 'load' if src is empty/errors — no-op is fine.
         },
 
-        renderVttLines: function (track) {
+        // One <li> per cue, in cue order; vttLines[i] is cue i. When the sheet
+        // matches (sheetLabelsByCue), a label heading goes in before cue i's
+        // line wherever the sheet has one, and the lines continue in a new
+        // list. The <li> elements, their order and data-cue-index are the
+        // same either way.
+        renderVttLines: function (track, sheetHtml) {
             if (!track || !track.cues) return;
             var body = this.els.drawerBody;
             body.innerHTML = '';
+            var labelsAt = sheetLabelsByCue(sheetHtml, track.cues);
             var list = document.createElement('ol');
             list.className = 'wp-vtt-lines';
             for (var i = 0; i < track.cues.length; i++) {
+                if (labelsAt && labelsAt[i]) {
+                    if (list.firstChild) {
+                        body.appendChild(list);
+                        list = document.createElement('ol');
+                        list.className = 'wp-vtt-lines';
+                    }
+                    appendSheetLabels(body, labelsAt[i]);
+                }
                 var cue = track.cues[i];
                 var li = document.createElement('li');
                 li.className = 'wp-vtt-line';
@@ -702,6 +726,8 @@
                 this.vttLines.push({ el: li, cue: cue });
             }
             body.appendChild(list);
+            // A label after the sheet's last line (none today) stays last.
+            if (labelsAt && labelsAt[track.cues.length]) appendSheetLabels(body, labelsAt[track.cues.length]);
         },
 
         onCueChange: function (track) {
@@ -764,6 +790,97 @@
         var m = Math.floor(seconds / 60);
         var s = Math.floor(seconds % 60);
         return m + ':' + (s < 10 ? '0' + s : s);
+    }
+
+    // ── Section labels from the sheet (MUSIC-DRAWER-SECTION-LABELS) ──
+    //
+    // sheetLabelsByCue(html, cues) returns { cueIndex: [<p class="section">,
+    // ...] } for the labels of this arrangement's sheet, or null when the
+    // sheet has no labels or does not match the cues. Lines are read the way
+    // tools/wop_lyrics_extract.py extract_lines() reads them: every <p> is
+    // sung except .section (its NON_SUNG set), a <br> at any depth ends a
+    // line, whitespace is collapsed and empty lines are dropped. They are
+    // compared the way tools/wop_validate_lyrics.py compares them: the
+    // counts must be equal, then norm() must be equal line for line. Any
+    // difference returns null and the drawer shows no labels for that
+    // arrangement. The sheet's own text is never changed.
+    var SHEET_LABEL_CLASS = 'section';
+
+    function sheetLabelsByCue(html, cues) {
+        if (!html || !cues || !cues.length) return null;
+        var tpl = document.createElement('template');
+        if (!('content' in tpl)) return null;
+        tpl.innerHTML = html;               // inert: nothing in a template loads or runs
+        var paras = tpl.content.querySelectorAll('p');
+        var lines = [], at = {}, found = false;
+        for (var i = 0; i < paras.length; i++) {
+            var p = paras[i];
+            if (p.classList.contains(SHEET_LABEL_CLASS)) {
+                (at[lines.length] = at[lines.length] || []).push(p);
+                found = true;
+                continue;
+            }
+            var buf = [];
+            walkSheetLines(p, buf, lines);
+            flushSheetLine(buf, lines);
+        }
+        if (!found || lines.length !== cues.length) return null;
+        for (var j = 0; j < lines.length; j++) {
+            if (normLyric(lines[j]) !== normLyric(cues[j].text)) return null;
+        }
+        return at;
+    }
+
+    function walkSheetLines(node, buf, lines) {
+        for (var c = node.firstChild; c; c = c.nextSibling) {
+            if (c.nodeType === 3) buf.push(c.nodeValue);
+            else if (c.nodeType === 1) {
+                if (c.nodeName === 'BR') flushSheetLine(buf, lines);
+                else walkSheetLines(c, buf, lines);
+            }
+        }
+    }
+
+    function flushSheetLine(buf, lines) {
+        var text = buf.join('').replace(/\s+/g, ' ').trim();
+        if (text) lines.push(text);
+        buf.length = 0;
+    }
+
+    // wop_validate_lyrics.py norm(): unescape entities; curly quotes to
+    // straight; en dash, em dash and horizontal bar to a hyphen; whitespace
+    // collapsed; case folded.
+    function normLyric(s) {
+        return unescapeHtml(String(s))
+            .replace(/[‘’]/g, "'")
+            .replace(/[“”]/g, '"')
+            .replace(/[–—―]/g, '-')
+            .replace(/\s+/g, ' ')
+            .trim()
+            .toLowerCase();
+    }
+
+    var entityBox = null;
+    function unescapeHtml(s) {
+        if (s.indexOf('&') === -1) return s;
+        entityBox = entityBox || document.createElement('textarea');
+        entityBox.innerHTML = s;            // a textarea decodes entities and never parses tags
+        return entityBox.value;
+    }
+
+    // A label is a heading (role=heading, level 3), outside every lyric
+    // list, holding a copy of the sheet label's own content (its <strong>
+    // and its punctuation exactly as the sheet has them).
+    function appendSheetLabels(body, sections) {
+        for (var k = 0; k < sections.length; k++) {
+            var h = document.createElement('p');
+            h.className = 'wp-vtt-label';
+            h.setAttribute('role', 'heading');
+            h.setAttribute('aria-level', '3');
+            var kids = sections[k].childNodes;
+            for (var m = 0; m < kids.length; m++) h.appendChild(document.importNode(kids[m], true));
+            body.appendChild(h);
+        }
     }
 
     function isCrossOrigin(url) {

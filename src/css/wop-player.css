@@ -272,7 +272,8 @@ body.wp-visible {
     font-size: 0.95rem;
     line-height: 1.55;
 }
-.wp-static-lyrics .section {
+.wp-static-lyrics .section,
+.wp-drawer-body .wp-vtt-label {
     margin: 14px 0 4px;
     color: var(--gold-light, #D4A84A);
     font-size: 0.78rem;
@@ -315,6 +316,15 @@ body.wp-visible {
     color: #fff;
     font-weight: 500;
     transform: scale(1.03);
+}
+
+/* Section labels from the sheet, each directly above its section's first
+   cue line (wop-player.js sheetLabelsByCue). Same look as the static
+   fallback's .section labels (shared rule above), centred over the
+   centred lines. Not cue lines: never highlighted. */
+.wp-drawer-body .wp-vtt-label {
+    line-height: 1.55;
+    text-align: center;
 }
 
 /* ── Responsive ─────────────────────────────────────── */
