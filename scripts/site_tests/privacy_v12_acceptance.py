@@ -32,6 +32,10 @@ Usage:
   python scripts/site_tests/privacy_v12_acceptance.py --site <build dir> | --prod https://www.wordsofplainness.org
       --baseline <baseline build dir> --approved <approved wording .md> --out <evidence dir>
       [--insights-script <copy of /_vercel/insights/script.js, for local runs>] [--checks wording,banner,behaviour,analytics,referer,quiet,forms]
+
+Banner removed 8 December 2026 (author's decision): the site-wide notice (#wopPrivacyNotice) and its
+partials no longer exist, so the banner checks are no longer in the default --checks list. They
+apply only to builds from the notice period; pass them with --checks to rerun against such a build.
 """
 import argparse
 import html as htmlmod
@@ -663,7 +667,7 @@ def main():
     ap.add_argument("--approved", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--insights-script")
-    ap.add_argument("--checks", default="wording,banner,behaviour,analytics,referer,quiet,forms")
+    ap.add_argument("--checks", default="wording,analytics,referer,quiet,forms")
     a = ap.parse_args()
     Path(a.out).mkdir(parents=True, exist_ok=True)
     checks = set(a.checks.split(","))

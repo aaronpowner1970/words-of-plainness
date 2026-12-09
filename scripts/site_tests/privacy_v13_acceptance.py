@@ -37,6 +37,10 @@ Usage:
   python scripts/site_tests/privacy_v13_acceptance.py --site <build dir> | --prod https://www.wordsofplainness.org
       --baseline <baseline build dir> --approved <WoP_SITE_ContactEmail_ApprovedWording_*.md> --out <evidence dir>
       [--ship-date 2026-11-21] [--switch-on] [--checks wording,passages,box,banner-wording,noform,mailto,connect-live,banner,behaviour,forms]
+
+Banner removed 8 December 2026 (author's decision): the site-wide notice (#wopPrivacyNotice) and its
+partials no longer exist, so the banner checks are no longer in the default --checks list. They
+apply only to builds from the notice period; pass them with --checks to rerun against such a build.
 """
 import argparse
 import html as htmlmod
@@ -387,7 +391,7 @@ def main():
     ap.add_argument("--ship-date", default=date.today().isoformat())
     ap.add_argument("--switch-on", action="store_true")
     ap.add_argument("--insights-script")
-    ap.add_argument("--checks", default="wording,passages,box,banner-wording,noform,mailto,connect-live,banner,behaviour,forms")
+    ap.add_argument("--checks", default="wording,passages,box,noform,mailto,connect-live,forms")
     a = ap.parse_args()
     Path(a.out).mkdir(parents=True, exist_ok=True)
     checks = set(a.checks.split(","))
