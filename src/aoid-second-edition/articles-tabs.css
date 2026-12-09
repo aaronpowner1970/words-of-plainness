@@ -171,6 +171,14 @@
 .an-learner-box:focus-visible { outline: 2px solid var(--gold-light, #D4A84A); outline-offset: 2px; }
 .an-learner-note { font-size: .85rem; opacity: .8; margin: .3rem 0 0; }
 
+/* ---- The Prologue takes no Article number (CODE-AOID2-159, AOID2 step 285) ----
+   articles-panel.css numbers every .article-title inside .chapter-content with a CSS counter.
+   The Prologue (Of Plainness, data-prologue) is front matter, not an Article: it is not counted
+   and shows no number, so Of Love for God and Neighbor is 1 and Of Our Confidence is 13, as in
+   the contents drawer. This sheet loads only with the Second Edition switch ON. */
+.article-section[data-prologue] .article-title { counter-increment: none; }
+.article-section[data-prologue] .article-title::before { content: none; }
+
 /* ---- Record-tab notes (CODE-AOID2-56): the "Notes" list under a teaching's per-family table ---- */
 .an-notes { margin: .25rem 0 1.5rem; max-width: 66ch; font-size: .92rem; line-height: 1.55; }
 .an-notes-title { font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; opacity: .85; margin: 0 0 .35rem; }

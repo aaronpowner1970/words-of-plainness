@@ -24,6 +24,7 @@
 const fs = require('fs');
 const path = require('path');
 const { on } = require('./aoidSecondEdition.js');
+const G5 = require('./g5.js');   // G5 model wording, word for word (Teaching Practices Standard, gate G5)
 
 const FILE = 'data-sources/aoid/second-edition/WoP_AOID2_TeachingPractices_Scores.md';
 const CORRECTIONS_URL = '/aoid/corrections/';
@@ -76,9 +77,13 @@ else {
     practiceLine, beforeBox, correctionLine,
     asReadHtml: '<p class="an-as-read">' + esc(asRead) + '</p>',
     // T4: the box for one Article. `id` is the Article's tab id ("a11"). Stored by the tabs script, in this browser only.
+    // G5 (CODE-AOID2-159, step 285): the box always follows the Article's reflection prompt on the same page, so it
+    // carries the "later" reading line from src/_data/g5.js, between the label and the field, tied by aria-describedby.
+    // A <span> (styles.css .g5-line is display:block), not a <p>: inside .chapter-content a <p> shifts narration sync.
     questionHtml: (id) => '<div class="an-learner" data-an-learner="' + id + '">'
       + '<label class="an-learner-label" for="' + id + '-learner-question"><strong>' + esc(label) + '</strong></label>'
-      + '<textarea class="an-learner-box" id="' + id + '-learner-question" rows="3" autocomplete="off"></textarea>'
+      + '<span class="g5-line" id="g5-' + id + '-learner-question" data-pagefind-ignore>' + esc(G5.later.read) + '</span>'
+      + '<textarea class="an-learner-box" id="' + id + '-learner-question" rows="3" autocomplete="off" aria-describedby="g5-' + id + '-learner-question"></textarea>'
       + '<p class="an-learner-note"><em>' + esc(note) + '</em></p></div>',
   };
 }
