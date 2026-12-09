@@ -5,6 +5,11 @@
  * Homepage anthem player for "The Marks of Your Worth"
  * Handles play/pause with HTML5 Audio, waveform animation,
  * progress tracking, and lyrics dropdown toggle.
+ *
+ * Listen (left) reads "Pause" while the anthem plays; its state follows the
+ * audio's own play/pause events, so a pause from anywhere (the Watch pop-up,
+ * /js/video-modal.js) returns it to "Listen". Watch (right) is wired by
+ * /js/video-modal.js and never toggles playback here (CODE-SITE-44).
  * 
  * Follows the DOMContentLoaded pattern established in main.js.
  */
@@ -17,6 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const lyricsBody = document.getElementById('anthemLyricsBody');
     const lyricsToggleText = document.getElementById('anthemLyricsToggleText');
     const currentTimeEl = document.getElementById('anthemTimeCurrent');
+    const playLabel = document.getElementById('anthemPlayLabel');
     const progressFill = document.getElementById('anthemProgressFill');
 
     if (!playArea || !playBtn || !audio) return;
@@ -43,6 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ── Waveform animation ───────────────────
     function startWaveformAnimation() {
+        stopWaveformAnimation(); // never run two sets of pulses at once
         const bars = playArea.querySelectorAll('.anthem-waveform-bars span');
         bars.forEach(bar => {
             const pulse = () => {
@@ -196,6 +203,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
     setupTrack();
 
+    // ── Listen / Pause button state ──────────
+    // Driven by the audio element's events, not by the click, so every pause
+    // (button, waveform, the Watch pop-up) shows the same state.
+    function setPlayingUI(playing) {
+        playBtn.classList.toggle('is-playing', playing);
+        if (playLabel) playLabel.textContent = playing ? 'Pause' : 'Listen';
+        const name = playing ? playBtn.dataset.labelPause : playBtn.dataset.labelListen;
+        if (name) playBtn.setAttribute('aria-label', name);
+        if (playing) startWaveformAnimation();
+        else stopWaveformAnimation();
+    }
+
+    audio.addEventListener('play', () => setPlayingUI(true));
+    audio.addEventListener('pause', () => setPlayingUI(false));
+
     // ── Play / Pause toggle ──────────────────
     function togglePlay() {
         if (audio.paused) {
@@ -204,21 +226,20 @@ document.addEventListener('DOMContentLoaded', () => {
             audio.play().then(() => {
                 syncToTime();
                 if (activeIdx >= 0) scrollToLine(lineEls[activeIdx]);
-                playBtn.classList.add('is-playing');
-                startWaveformAnimation();
             }).catch(err => {
+                setPlayingUI(false);
                 console.log('Anthem playback prevented:', err);
             });
         } else {
             audio.pause();
-            playBtn.classList.remove('is-playing');
-            stopWaveformAnimation();
         }
     }
 
     playArea.addEventListener('click', (e) => {
         // Don't trigger if clicking inside lyrics area
         if (e.target.closest('.anthem-lyrics-toggle') || e.target.closest('.anthem-lyrics-body')) return;
+        // Watch opens the video pop-up (video-modal.js); it never toggles the anthem.
+        if (e.target.closest('.anthem-watch-btn')) return;
         togglePlay();
     });
 
@@ -232,8 +253,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ── Audio ended ──────────────────────────
     audio.addEventListener('ended', () => {
-        playBtn.classList.remove('is-playing');
-        stopWaveformAnimation();
+        setPlayingUI(false);
         if (progressFill) progressFill.style.width = '0%';
         if (currentTimeEl) currentTimeEl.textContent = '0:00';
         setActive(-1);

@@ -1,0 +1,16 @@
+<!-- Video modal: the iframe is created on open and removed on close.
+     Shared by /music/ and the home page anthem (CODE-SITE-44); driven by
+     /js/video-modal.js, styled by /css/video-modal.css. -->
+<div class="video-modal" id="videoModal" hidden>
+    <div class="video-modal-backdrop" data-close></div>
+    <div class="video-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+        <div class="video-modal-head">
+            <h2 class="video-modal-title" id="videoModalTitle"></h2>
+            <button type="button" class="video-modal-close" id="videoModalClose" aria-label="Close video">&times;</button>
+        </div>
+        <div class="video-modal-frame" id="videoModalFrame"></div>
+        <div class="video-modal-foot">
+            <a id="videoModalYt" href="#" target="_blank" rel="noopener">Open on YouTube</a>
+        </div>
+    </div>
+</div>

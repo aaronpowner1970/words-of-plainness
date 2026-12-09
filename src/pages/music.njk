@@ -6,7 +6,8 @@ permalink: /music/
 ---
 
 {% block styles %}
-<link rel="stylesheet" href="/css/music.css">
+<link rel="stylesheet" href="/css/music.css?v={{ site.version }}">
+<link rel="stylesheet" href="/css/video-modal.css?v={{ site.version }}">
 <link rel="stylesheet" href="/css/wop-player.css?v={{ site.version }}">
 {% endblock %}
 
@@ -326,24 +327,13 @@ permalink: /music/
 
 </div><!-- /.music-layout -->
 
-<!-- Video modal: the iframe is created on open and removed on close. -->
-<div class="video-modal" id="videoModal" hidden>
-    <div class="video-modal-backdrop" data-close></div>
-    <div class="video-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
-        <div class="video-modal-head">
-            <h2 class="video-modal-title" id="videoModalTitle"></h2>
-            <button type="button" class="video-modal-close" id="videoModalClose" aria-label="Close video">&times;</button>
-        </div>
-        <div class="video-modal-frame" id="videoModalFrame"></div>
-        <div class="video-modal-foot">
-            <a id="videoModalYt" href="#" target="_blank" rel="noopener">Open on YouTube</a>
-        </div>
-    </div>
-</div>
+{# Video modal: shared partial (CODE-SITE-44), driven by /js/video-modal.js. #}
+{% include "partials/video-modal.njk" %}
 
 {% block scripts %}
 <script>window.WOP_MUSIC_CATALOG = {{ collections.chapters | musicCatalog | safe }};</script>
 <script src="/js/wop-player.js?v={{ site.version }}" defer></script>
+<script src="/js/video-modal.js?v={{ site.version }}" defer></script>
 <script>
 // /music/ playlist controller — thin wrapper over WopPlayer's opt-in
 // playlist mode. Row clicks call WopPlayer.play(file); the transport
@@ -404,73 +394,9 @@ permalink: /music/
         });
 
         // ---- Video modal ----
-        var modal = document.getElementById('videoModal');
-        var frameBox = document.getElementById('videoModalFrame');
-        var modalTitle = document.getElementById('videoModalTitle');
-        var ytLink = document.getElementById('videoModalYt');
-        var closeBtn = document.getElementById('videoModalClose');
-        var opener = null;
-
-        function focusables() {
-            return Array.prototype.slice.call(modal.querySelectorAll('button, a[href], iframe'));
-        }
-
-        function openVideo(btn, cueOnly) {
-            var id = btn.getAttribute('data-youtube-id');
-            if (!id || !/^[\w-]{11}$/.test(id)) return;
-            opener = btn;
-            // Pause the built-in player; its queue and position are left alone.
-            try { if (window.WopPlayer && window.WopPlayer.audio) window.WopPlayer.audio.pause(); } catch (_) {}
-            var title = btn.getAttribute('data-video-title') || '';
-            modalTitle.textContent = title;
-            var ifr = document.createElement('iframe');
-            ifr.src = 'https://www.youtube-nocookie.com/embed/' + id + '?' + (cueOnly ? '' : 'autoplay=1&') + 'rel=0';
-            ifr.title = 'Video: ' + title;
-            ifr.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
-            ifr.setAttribute('allowfullscreen', '');
-            ifr.referrerPolicy = 'strict-origin-when-cross-origin';
-            frameBox.appendChild(ifr);
-            ytLink.href = 'https://youtu.be/' + id;
-            ytLink.setAttribute('aria-label', 'Open ' + title + ' on YouTube (new tab)');
-            var sbw = window.innerWidth - document.documentElement.clientWidth;
-            document.body.style.overflow = 'hidden';
-            if (sbw > 0) document.body.style.paddingRight = sbw + 'px';
-            modal.hidden = false;
-            closeBtn.focus();
-            document.addEventListener('keydown', onKey, true);
-            document.addEventListener('focusin', onFocusIn, true);
-        }
-
-        function closeVideo() {
-            if (modal.hidden) return;
-            document.removeEventListener('keydown', onKey, true);
-            document.removeEventListener('focusin', onFocusIn, true);
-            frameBox.textContent = '';   // removing the iframe stops playback
-            modal.hidden = true;
-            document.body.style.overflow = '';
-            document.body.style.paddingRight = '';
-            if (opener) { try { opener.focus(); } catch (_) {} }
-            opener = null;
-        }
-
-        function onKey(e) {
-            if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeVideo(); return; }
-            if (e.key !== 'Tab') return;
-            var f = focusables();
-            if (!f.length) return;
-            var first = f[0], last = f[f.length - 1];
-            if (!modal.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
-            else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-        }
-
-        function onFocusIn(e) {
-            if (!modal.hidden && !modal.contains(e.target)) closeBtn.focus();
-        }
-
-        document.querySelectorAll('.row-action-btn[data-action="watch"]').forEach(function (btn) {
-            btn.addEventListener('click', function (e) { e.stopPropagation(); openVideo(btn); });
-        });
+        // The pop-up itself (markup, open/close, focus, Escape, pausing the
+        // built-in player, row Watch buttons) lives in /js/video-modal.js,
+        // shared with the home page anthem (CODE-SITE-44).
         // Watch deep link — #watch=<song-slug>, same slug scheme as #listen=.
         // Scrolls to the song's first row that has a video and opens the modal
         // with the video cued, never autoplaying: the reader taps play. Unknown
@@ -487,13 +413,11 @@ permalink: /music/
                 if (btns[i].getAttribute('data-watch-slug').split(' ').indexOf(slug) === -1) continue;
                 var row = btns[i].closest('.playlist-row');
                 if (row) row.scrollIntoView({ block: 'center' });
-                openVideo(btns[i], true);
+                if (window.WopVideoModal) window.WopVideoModal.open(btns[i], true);
                 return;
             }
         }
         window.addEventListener('hashchange', processWatchFragment);
-        modal.addEventListener('click', function (e) { if (e.target.hasAttribute('data-close')) closeVideo(); });
-        closeBtn.addEventListener('click', closeVideo);
 
         // Continuous play switch (default on; only 'off' is stored).
         var contBtn = document.getElementById('continuousToggle');

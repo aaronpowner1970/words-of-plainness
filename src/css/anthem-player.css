@@ -74,46 +74,51 @@
     background: rgba(0, 0, 0, 0.45);
 }
 
-/* Play / Pause Button */
-.anthem-play-btn {
+/* Listen / Watch buttons (CODE-SITE-44). Same look and icons as the /music/
+   row buttons (.row-action-btn in music.css). Fixed width, so "Listen" <->
+   "Pause" never resizes the waveform between them. */
+.anthem-action-btn {
     flex-shrink: 0;
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    background: var(--gold-dark);
-    border: none;
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 0.45rem;
+    width: 6.25rem;
+    min-height: 44px;
+    padding: 0 0.75rem;
+    background: transparent;
+    color: var(--gold-primary);
+    border: 1px solid var(--gold-primary);
+    border-radius: var(--radius-md, 8px);
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.2;
     cursor: pointer;
-    transition: background var(--transition-fast), transform 0.15s ease;
-    box-shadow: 0 2px 16px rgba(196, 148, 58, 0.3);
+    transition: background 0.15s, color 0.15s;
 }
 
-.anthem-play-btn:hover {
+.anthem-action-btn:hover {
     background: var(--gold-primary);
-    transform: scale(1.06);
+    color: #000;
 }
 
-.anthem-play-btn svg {
-    fill: var(--brown-deep);
-    width: 20px;
-    height: 20px;
+.anthem-action-btn:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 2px;
 }
 
-.anthem-play-btn .icon-play {
-    margin-left: 3px; /* optical centering for triangle */
+.anthem-action-icon {
+    flex-shrink: 0;
 }
 
-.anthem-play-btn .icon-pause {
+/* Listen shows headphones; while the anthem plays it shows pause. */
+.anthem-listen-btn .anthem-icon-pause,
+.anthem-listen-btn.is-playing .anthem-icon-listen {
     display: none;
 }
 
-.anthem-play-btn.is-playing .icon-play {
-    display: none;
-}
-
-.anthem-play-btn.is-playing .icon-pause {
+.anthem-listen-btn.is-playing .anthem-icon-pause {
     display: block;
 }
 
@@ -383,16 +388,6 @@
         gap: 0.75rem;
     }
 
-    .anthem-play-btn {
-        width: 44px;
-        height: 44px;
-    }
-
-    .anthem-play-btn svg {
-        width: 18px;
-        height: 18px;
-    }
-
     .anthem-footer {
         flex-direction: column;
         align-items: center;
@@ -400,6 +395,28 @@
 
     .anthem-title {
         font-size: 1.15rem;
+    }
+}
+
+/* Phones (below the site's 768px tablet breakpoint): Listen and Watch are
+   icon-only 44 x 44 tap targets; the label stays as the accessible text. */
+@media (max-width: 767px) {
+    .anthem-action-btn {
+        width: 44px;
+        height: 44px;
+        padding: 0;
+    }
+
+    .anthem-action-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
     }
 }
 
@@ -418,6 +435,10 @@
     }
 
     .anthem-lyrics-scroll .anthem-line {
+        transition: none !important;
+    }
+
+    .anthem-action-btn {
         transition: none !important;
     }
 }

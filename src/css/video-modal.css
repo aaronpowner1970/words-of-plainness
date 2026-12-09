@@ -1,0 +1,117 @@
+/* =========================================
+   Video modal — shared pop-up (CODE-SITE-44)
+   Used by /music/ and the home page anthem. Markup:
+   partials/video-modal.njk; script: /js/video-modal.js.
+   Rules moved unchanged from music.css.
+   ========================================= */
+
+.video-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.video-modal[hidden] {
+    display: none;
+}
+
+.video-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.82);
+}
+
+.video-modal-dialog {
+    position: relative;
+    width: min(960px, 100%);
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: #0d0d0d;
+    border: 1px solid rgba(196, 148, 58, 0.35);
+    border-radius: var(--radius-lg, 12px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+}
+
+.video-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.25rem 0.5rem 0.25rem 1rem;
+}
+
+.video-modal-title {
+    margin: 0;
+    font-family: var(--font-serif, 'Crimson Pro', serif);
+    font-size: 1.1rem;
+    color: var(--cream, #E8DCC4);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.video-modal-close {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    background: none;
+    border: none;
+    border-radius: 50%;
+    color: var(--cream, #E8DCC4);
+    font-size: 1.75rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.video-modal-close:hover {
+    color: var(--gold-primary, #C4943A);
+}
+
+.video-modal-close:focus-visible,
+.video-modal-foot a:focus-visible {
+    outline: 2px solid var(--gold-light, #D4A84A);
+    outline-offset: 2px;
+}
+
+.video-modal-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+}
+
+.video-modal-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.video-modal-foot {
+    padding: 0 1rem;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.video-modal-foot a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--gold-primary, #C4943A);
+    font-size: 0.9rem;
+}
+
+@media (max-width: 600px) {
+    .video-modal-title {
+        white-space: normal;
+        font-size: 1rem;
+        line-height: 1.25;
+    }
+}

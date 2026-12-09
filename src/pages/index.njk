@@ -49,10 +49,20 @@ permalink: /
             <h2 class="anthem-title">The Marks of Your Worth</h2>
             <p class="anthem-subtitle">A Come Thou Fount Adaptation · Sacred Americana</p>
 
+            {#- The anthem's record in ministryMusic.json: the Watch button's video
+                and the lyric sync's VTT both come from it (CODE-SITE-44). -#}
+            {%- set anthem = {} -%}
+            {%- for t in ministryMusic.collection -%}{%- if t.file == "AN_01_The_Marks_of_Your_Worth_Sacred_Americana.mp3" -%}{%- set anthem = t -%}{%- endif -%}{%- endfor %}
+            {#- Listen (left) and Watch (right) match the /music/ row buttons.
+                anthem-player.js swaps Listen to Pause while the anthem plays. #}
             <div class="anthem-play-area" id="anthemPlayArea">
-                <button class="anthem-play-btn" id="anthemPlayBtn" aria-label="Play anthem">
-                    <svg class="icon-play" viewBox="0 0 24 24"><polygon points="6,3 20,12 6,21"/></svg>
-                    <svg class="icon-pause" viewBox="0 0 24 24"><rect x="5" y="3" width="4" height="18"/><rect x="15" y="3" width="4" height="18"/></svg>
+                <button type="button" class="anthem-action-btn anthem-listen-btn" id="anthemPlayBtn"
+                        aria-label="Listen to {{ anthem.title }}"
+                        data-label-listen="Listen to {{ anthem.title }}"
+                        data-label-pause="Pause {{ anthem.title }}">
+                    <svg class="anthem-action-icon anthem-icon-listen" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>
+                    <svg class="anthem-action-icon anthem-icon-pause" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg>
+                    <span class="anthem-action-label" id="anthemPlayLabel">Listen</span>
                 </button>
 
                 <div class="anthem-waveform">
@@ -72,6 +82,16 @@ permalink: /
                         <span class="anthem-waveform-time" id="anthemTimeDuration">5:07</span>
                     </div>
                 </div>
+
+                {%- if anthem.youtubeId %}
+                <button type="button" class="anthem-action-btn anthem-watch-btn" id="anthemWatchBtn" data-action="watch"
+                        data-youtube-id="{{ anthem.youtubeId }}" data-video-title="{{ anthem.title }} ({{ anthem.label }})"
+                        aria-label="Watch the video of {{ anthem.title }}"
+                        aria-haspopup="dialog">
+                    <svg class="anthem-action-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.033 9.44a.647.647 0 0 1 0 1.12l-4.065 2.352a.645.645 0 0 1-.968-.56V7.648a.645.645 0 0 1 .968-.56z"/><path d="M12 17v4"/><path d="M8 21h8"/><rect x="2" y="3" width="20" height="14" rx="2"/></svg>
+                    <span class="anthem-action-label">Watch</span>
+                </button>
+                {%- endif %}
             </div>
 
             <div class="anthem-footer">
@@ -85,8 +105,7 @@ permalink: /
                 </a>
             </div>
 
-            {%- set anthemVtt = "" -%}
-            {%- for t in ministryMusic.collection -%}{%- if t.file == "AN_01_The_Marks_of_Your_Worth_Sacred_Americana.mp3" -%}{%- set anthemVtt = t.lyricsUrl -%}{%- endif -%}{%- endfor %}
+            {%- set anthemVtt = anthem.lyricsUrl or "" %}
             <div class="anthem-lyrics-body" id="anthemLyricsBody"{% if anthemVtt %} data-vtt-url="{{ anthemVtt }}"{% endif %}>
                 <div class="anthem-lyrics-scroll">
 
@@ -377,3 +396,9 @@ permalink: /
         <a href="/volume-1/" class="btn btn-outline-gold">Begin Reading</a>
     </div>
 </section>
+
+{# Anthem Watch: the /music/ video pop-up, shared (CODE-SITE-44). The YouTube
+   iframe is created only when Watch is pressed. #}
+<link rel="stylesheet" href="/css/video-modal.css?v={{ site.version }}">
+{% include "partials/video-modal.njk" %}
+<script src="/js/video-modal.js?v={{ site.version }}" defer></script>

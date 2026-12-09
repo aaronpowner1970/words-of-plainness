@@ -191,7 +191,7 @@
 
     <!-- Styles -->
     <link rel="stylesheet" href="/css/styles.css?v={{ site.version }}">
-    <link rel="stylesheet" href="/css/anthem-player.css">
+    <link rel="stylesheet" href="/css/anthem-player.css?v={{ site.version }}">
     {% if page.url == "/volume-1/" or page.url == "/volume-2/" %}
     <link rel="stylesheet" href="/css/wop-player.css?v={{ site.version }}">
     <link rel="stylesheet" href="/css/volume-testimony.css?v={{ site.version }}">
@@ -240,7 +240,7 @@
     <script src="/js/main.js"></script>
     <script src="/js/api.js"></script>
     <script src="/js/newsletter.js"></script>
-    <script src="/js/anthem-player.js"></script>
+    <script src="/js/anthem-player.js?v={{ site.version }}"></script>
     {% block scripts %}{% endblock %}
     {% if page.url == "/about/" %}
     <script src="/js/sync-core.js?v={{ site.version }}" defer></script>
