@@ -183,7 +183,8 @@
         <div class="an-commonground">
             <p class="an-companions-heading">Of Common Ground</p>
             <ul class="an-drawer-list an-commonground-list">
-                <li><button type="button" class="an-link an-ocg-btn" data-ocg-open="ocgPanelShared" aria-haspopup="dialog" aria-controls="ocgPanelShared"><span class="an-num">&#9670;</span>The Common Ground We Share</button></li>
+                {% if aoidSecondEdition.on %}{# AOID2 step 286: a page link, not a panel. It wears the group's an-ocg-btn look and focus ring; the accessible name is the Living Tree page's own title (aoidStep89, the A6a wording); the arrow is the same aria-hidden "opens a page" cue as the panels' study-page links. #}<li><a href="/living-tree/" class="an-link an-ocg-btn an-ocg-page" aria-label="{{ aoidStep89.livingTree.title }}"><span class="an-num" aria-hidden="true">&#9670;</span>The Living Tree<span aria-hidden="true">&rarr;</span></a></li>
+                {% endif %}<li><button type="button" class="an-link an-ocg-btn" data-ocg-open="ocgPanelShared" aria-haspopup="dialog" aria-controls="ocgPanelShared"><span class="an-num">&#9670;</span>The Common Ground We Share</button></li>
                 <li><button type="button" class="an-link an-ocg-btn" data-ocg-open="ocgPanelReceived" aria-haspopup="dialog" aria-controls="ocgPanelReceived"><span class="an-num">&#9670;</span>How These Have Been Received</button></li>            </ul>
         </div>
 
