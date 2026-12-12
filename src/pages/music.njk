@@ -104,8 +104,9 @@ permalink: /music/
 
     <!-- Options row: label, Continuous play (aria-pressed), then the collection-scope
          segmented toggle (radiogroup). Scope governs which rows are in the auto-advance,
-         shuffle, and repeat queue and which cards show (Psalms and Alternate Arrangements
-         are Full-only); individual rows stay clickable. A #listen=/#watch= link to a
+         shuffle, and repeat queue and which cards show (Core shows only the Core
+         Discipleship Journey; Ministry Anthems, Psalms and Alternate Arrangements are
+         Full-only); individual rows stay clickable. A #listen=/#watch= link to a
          Full-only song shows Full for that visit without saving it. Scope is persisted in localStorage as
          'wop-music-queue-scope' ('core' | 'full'); continuous play as
          'wop-music-continuous' = 'off' when switched off. -->
@@ -129,8 +130,9 @@ permalink: /music/
         Track numbers run on across cards, as they did in the single table. -#}
     {%- set trackNum = 1 -%}
 
-    <!-- Card 1: Ministry Anthems -->
-    <section class="playlist-container" aria-labelledby="coll-anthems">
+    <!-- Card 1: Ministry Anthems (Full Collection view only). -->
+    <section class="playlist-container" aria-labelledby="coll-anthems"
+             data-scope-only="full" hidden>
         <div class="playlist-section-header">
             <h2 class="section-title" id="coll-anthems">Ministry Anthems</h2>
             <p class="section-subtitle">Sacred music at the heart of this ministry</p>
@@ -351,14 +353,14 @@ permalink: /music/
         try { localStorage.setItem(SCOPE_KEY, v); } catch (_) {}
     }
 
+    // Full: every row, in DOM order. Core: only the rows Core shows, i.e. those
+    // not on a Full-only card (the Core Discipleship Journey).
     function collectQueue(scope) {
-        var sel = scope === 'full'
-            ? '.playlist-row[data-play-file]'
-            : '.playlist-row:not(.playlist-row--alt):not(.playlist-row--full-only)[data-play-file]';
-        return Array.prototype.map.call(
-            document.querySelectorAll(sel),
-            function (row) { return row.getAttribute('data-play-file'); }
+        var rows = Array.prototype.filter.call(
+            document.querySelectorAll('.playlist-row[data-play-file]'),
+            function (row) { return scope === 'full' || !row.closest('[data-scope-only="full"]'); }
         );
+        return rows.map(function (row) { return row.getAttribute('data-play-file'); });
     }
 
     function applyScope(scope) {
@@ -370,7 +372,7 @@ permalink: /music/
         // when this song ends.
         if (window.WopPlayer) window.WopPlayer.setQueue(collectQueue(scope));
 
-        // Full-only cards (Psalms of Brother Aaron, Alternate Arrangements) show in Full Collection view only.
+        // Full-only cards (Ministry Anthems, Psalms of Brother Aaron, Alternate Arrangements) show in Full Collection view only.
         document.querySelectorAll('[data-scope-only]').forEach(function (card) {
             card.hidden = card.getAttribute('data-scope-only') !== scope;
         });
