@@ -18,6 +18,8 @@ companion YAML files in the same governance layer.
 
 `apparatusData.json` holds every Article's apparatus (A01–A14, with the First and Second Edition marker fields) and is edited directly; nothing generates it. `apparatusShown.js` reads it (`require('./apparatusData.json')`) and derives the apparatus for each edition, which `/articles/apparatus.json` and the film and chat pages carry. The YAML loaders `apparatusData.js` and `articles_apparatus.js` were retired at AOID2 step 244 (CODE-AOID2-154): their YAML directory no longer existed, they returned `{}` on every build, and no page read their output. Do not bring back a regenerate-from-YAML step: the loader knew only A01–A13 and emitted none of the edition marker fields, so regenerating would lose A14 and every `*_first_edition` / `second_edition` value. After editing the JSON, run `npm run aoid:floors` and the `scripts/aoid_tests` suite, and verify the deployed `/articles/` page after push.
 
+An anchor's verse text is copied from the stored scripture text, `data-sources/scripture/church_scripture_text.json`, never written from memory; a new reference needs its verses added there first, read from the Church's page (churchofjesuschrist.org/study/scriptures) with its address and the date read. `npm run aoid:verses` (also run by `npm run build`) fails when a shown verse differs from that text; its only exceptions are in `data-sources/scripture/verse_check_exceptions.json`.
+
 ## creation_citations.json is compact single-line JSON
 The 135-span creation apparatus (`/creation/`) reads `creation_citations.json`,
 which is intentionally stored as compact single-line JSON. Preserve that format on
