@@ -94,6 +94,15 @@ def test_corrected_3_nephi_11_28_30_is_the_stored_text():
     assert text == " ".join(stored("3 Nephi", 11, v) for v in (28, 29, 30))
 
 
+def test_real_exceptions_file_is_empty():
+    ex = json.loads(EXCEPTIONS.read_text(encoding="utf-8"))["exceptions"]
+    assert ex == [], (
+        "data-sources/scripture/verse_check_exceptions.json must hold no exceptions (AOID2 step 427). "
+        "A new exception needs Aaron's ruling before it is added; otherwise correct the verse text from the stored "
+        "scripture text. Found: " + ", ".join(f"{x.get('article')} {x.get('span')} {x.get('ref')}" for x in ex)
+    )
+
+
 def test_exceptions_have_reasons_and_exact_texts():
     ex = json.loads(EXCEPTIONS.read_text(encoding="utf-8"))["exceptions"]
     data = real()
@@ -157,16 +166,20 @@ def test_pieces_out_of_order_fail(tmp_path):
 
 
 def test_edited_excused_text_fails(tmp_path):
-    ex = json.loads(EXCEPTIONS.read_text(encoding="utf-8"))["exceptions"]
-    x = next(e for e in ex if e["kind"] == "WAIT")
+    # The real exceptions file is empty (step 427), so this plants both a wrong text and its exception, in copies.
     data = real()
-    y = next(a for a in data[x["article"]][x["span"]][x["column"]] if a["ref"] == x["ref"] and a["text"] == x["text"])
+    y = anchor(data)
+    y["text"] = ORIGINAL_3NE_11_28_30
+    x = {"kind": "WAIT", "article": A, "span": S, "column": COL, "ref": REF,
+         "reason": "planted by this test", "text": ORIGINAL_3NE_11_28_30}
+    ex = {"exceptions": [x]}
     # the excused text passes as it stands ...
-    code, out = run(tmp_path, data)
+    code, out = run(tmp_path, data, exceptions=ex)
     assert code == 0, out
+    assert "excused 0 KEEP and 1 WAIT" in out, out
     # ... and one character more brings the check back on it
     y["text"] = x["text"].rstrip(".") + "!"
-    code, out = run(tmp_path, data)
+    code, out = run(tmp_path, data, exceptions=ex)
     assert code == 1, out
     assert x["article"] in out and x["ref"] in out, out
 
