@@ -18,8 +18,8 @@
      key         2.3, the key to the rows and placement lines
      placement   2.4, the label before each branch's status line ("Placement:")
      correction  2.5, the per-branch correction line, linked to /aoid/corrections/; present only with
-                 the Second Edition switch ON (the form exists only then), and checked against the
-                 link text the corrections form already uses (src/_data/aoidCorrections.js)
+                 the Second Edition switch ON (the corrections page exists only then), and checked against the
+                 link text the corrections page already uses (src/_data/aoidCorrections.js)
      question    2.6, the per-branch question line
      sourceLabel 2.7, "Source:" / "Sources:"
      learnMore   2.8, the heading over each branch's inquirer resources (the resources themselves are
@@ -121,13 +121,13 @@ const srcLabels = /^Shown as "([^"]+)" or "([^"]+)" followed by/.exec(p2(7).find
 if (!srcLabels) fail('2.7: the "Source:" / "Sources:" labels were not found');
 const learnMore = one(p2(8), /^Each branch shows "([^"]+)" followed by/, '2.8 heading');
 
-// 2.5 is built only with the switch ON, where /aoid/corrections/ exists; its words and target must be the form's own.
+// 2.5 is built only with the switch ON, where /aoid/corrections/ exists; its words and target must be the corrections page's own.
 let correction = null;
 if (on) {
   const corr = require('./aoidCorrections.js');
-  if (!corr.on) fail('2.5: the corrections form is off while the Second Edition switch is on');
-  if (corr.linkText !== correctionSrc) fail('2.5: the approved line differs from the corrections form link text');
-  if (corr.page !== correctionHref) fail('2.5: the approved target ' + correctionHref + ' differs from the form at ' + corr.page);
+  if (!corr.on) fail('2.5: the corrections page is off while the Second Edition switch is on');
+  if (corr.linkText !== correctionSrc) fail('2.5: the approved line differs from the corrections page link text');
+  if (corr.page !== correctionHref) fail('2.5: the approved target ' + correctionHref + ' differs from the corrections page at ' + corr.page);
   correction = { text: correctionSrc, href: corr.page };
 }
 

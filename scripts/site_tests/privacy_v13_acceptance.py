@@ -22,8 +22,9 @@ Checks, each runnable against a locally served build or production:
              /privacy/#what-changed, and the v1.2 sentence is gone (CODE-SITE-29).
   noform     no built page contains the contact form, loads /js/contact-form.js or calls the
              contact route (/api/v1/contact/ through submitContact), and the build has no
-             js/contact-form.js. With the Second Edition switch ON, the AoID corrections page
-             (/aoid/corrections/) is the one allowed caller and is listed as such.
+             js/contact-form.js. There is no allowed caller: with the Second Edition switch ON the
+             AoID corrections page (/aoid/corrections/), once the one allowed caller, is now an email
+             page (CODE-AOID2-165, step 421) and must be scanned and clean like every other page.
   mailto     the Connect page's email link reads
              mailto:host@brotheraaron.org?subject=Message%20for%20Brother%20Aaron, Privacy's
              Contact link reads mailto:host@brotheraaron.org?subject=Privacy, /connect/ keeps
@@ -320,15 +321,17 @@ def check_noform(base, site_dir, switch_on, out):
         for label, rx in pat.items():
             if rx.search(s):
                 hits.setdefault(rel, []).append(label)
-    allowed = {k: v for k, v in hits.items() if switch_on and k == CORRECTIONS_PAGE and set(v) <= {"submitContact"}}
-    bad = {k: v for k, v in hits.items() if k not in allowed}
+    # The corrections form was retired for email (CODE-AOID2-165): no page may call the contact route.
+    bad = dict(hits)
     script_file = (Path(site_dir) / "js" / "contact-form.js").exists() if site_dir else None
-    ok = not bad and not script_file and (not switch_on or CORRECTIONS_PAGE in allowed)
-    ev = {"pages_scanned": n_pages, "violations": bad, "allowed": allowed, "js_contact_form_js_in_build": script_file,
-          "switch_on": switch_on}
+    # With the switch ON the corrections page must be among the pages scanned (and so found clean).
+    corrections_scanned = (Path(site_dir) / CORRECTIONS_PAGE).exists() if site_dir else None
+    ok = not bad and not script_file and (not switch_on or not site_dir or corrections_scanned)
+    ev = {"pages_scanned": n_pages, "violations": bad, "js_contact_form_js_in_build": script_file,
+          "switch_on": switch_on, "corrections_page_scanned": corrections_scanned}
     name = pa.write(out, f"v13_noform_{'on' if switch_on else 'off'}.json", ev)
-    record(f"noform{'-on' if switch_on else ''}", ok, f"{n_pages} pages scanned; violations {bad}; allowed {list(allowed)}; "
-           f"contact-form.js in build: {script_file}", [name])
+    record(f"noform{'-on' if switch_on else ''}", ok, f"{n_pages} pages scanned; violations {bad}; "
+           f"corrections page scanned: {corrections_scanned}; contact-form.js in build: {script_file}", [name])
 
 
 # ------------------------------------------------------------------ mailto and the #contact anchor

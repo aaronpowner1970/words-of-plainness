@@ -689,10 +689,12 @@ def check6(pw, base, out):
 
 
 # ---------------------------------------------------------------- check 7: forms behave as before
-def run_forms(pw, base, include_corrections, signed_in=False):
+def run_forms(pw, base, include_corrections=False, signed_in=False):
+    # include_corrections is kept for callers but no longer used: the AoID corrections form was retired for
+    # email (CODE-AOID2-165, step 421) and its page is tested in scripts/aoid_tests/test_corrections_page.py.
     out = {}
     b = pw.chromium.launch()
-    for form in (["newsletter-connect", "newsletter-footer"] + (["corrections"] if include_corrections else [])):
+    for form in ["newsletter-connect", "newsletter-footer"]:
         ctx = b.new_context()
         sent = []
 
@@ -717,7 +719,8 @@ def run_forms(pw, base, include_corrections, signed_in=False):
             page.goto(base + "/about/")
             page.evaluate("""() => { localStorage.setItem('wop_access_token','aaa.bbb.ccc'); localStorage.setItem('wop_refresh_token','r.r.r');
                 localStorage.setItem('wop-user', JSON.stringify({name:'Former Member', email:'former@example.org'})); }""")
-        # The contact form was retired for email (SITE step 61, CODE-SITE-28); its branch is gone.
+        # The contact form (SITE step 61, CODE-SITE-28) and the AoID corrections form (CODE-AOID2-165)
+        # were retired for email; their branches are gone.
         if form.startswith("newsletter"):
             page.goto(base + "/connect/")
             page.wait_for_timeout(1200)
@@ -732,22 +735,6 @@ def run_forms(pw, base, include_corrections, signed_in=False):
             out[form] = {"confirmation": msg.inner_text() if msg.count() else "",
                          "message_classes": msg.get_attribute("class") if msg.count() else "",
                          "form_hidden_after": f.evaluate("el => el.classList.contains('hidden')")}
-        else:
-            page.goto(base + "/aoid/corrections/?article=A06")
-            page.wait_for_timeout(800)
-            # The same valid entry as scripts/aoid_tests/test_corrections_form.py (fill_valid)
-            page.select_option("#cf-tradition", "Lutheran")
-            page.fill("#cf-church", "Lutheran Church–Missouri Synod")
-            page.fill("#cf-citation", "Augsburg Confession, Article VII")
-            page.fill("#cf-link", "https://example.org/augsburg")
-            page.fill("#cf-note", "The text says X.\nSecond line.")
-            page.fill("#cf-name", "A Reader")
-            page.fill("#cf-email", "reader@example.org")
-            page.evaluate("document.querySelector('#cfForm [name=loaded_at]').value = String(Date.now() - 10000)")
-            page.click("#cfSubmit")
-            page.wait_for_selector("#cfSuccess:not(.hidden)", timeout=10000)
-            out[form] = {"confirmation": page.inner_text("#cfSuccess"),
-                         "form_hidden_after": page.evaluate("document.getElementById('cfForm').classList.contains('hidden') || getComputedStyle(document.getElementById('cfForm')).display === 'none'")}
         out[form]["requests"] = sent
         ctx.close()
     b.close()
@@ -765,16 +752,15 @@ def normalise_body(body):
 
 
 def check7(pw, base, base_on, baseline, baseline_on, out):
+    # base_on and baseline_on are no longer used here: the corrections form they were for is retired
+    # (CODE-AOID2-165); the switch-ON corrections page sends nothing and is tested in scripts/aoid_tests.
     new = run_forms(pw, base, False)
-    new_on = run_forms(pw, base_on, True) if base_on else {}
     old = run_forms(pw, baseline, False)
-    old_on = run_forms(pw, baseline_on, True) if baseline_on else {}
     signed = run_forms(pw, base, False, signed_in=True)
     comparisons = {}
     ok = True
     for form, a, b_ in [("newsletter-connect", old.get("newsletter-connect"), new.get("newsletter-connect")),
-                        ("newsletter-footer", old.get("newsletter-footer"), new.get("newsletter-footer")),
-                        ("corrections", old_on.get("corrections"), new_on.get("corrections"))]:
+                        ("newsletter-footer", old.get("newsletter-footer"), new.get("newsletter-footer"))]:
         if a is None or b_ is None:
             comparisons[form] = {"pass": False, "note": "not run"}
             ok = False
@@ -802,8 +788,8 @@ def check7(pw, base, base_on, baseline, baseline_on, out):
         s[form]["pass"] = not any(s[form]["authorization_header"]) and s[form]["same_fields_as_guest"] and s[form]["confirmation_same"]
         ok = ok and s[form]["pass"]
     comparisons["formerly_signed_in_reader"] = s
-    name = write(out, "check7_forms.json", {"comparisons": comparisons, "baseline": old, "baseline_on": old_on, "new": new, "new_on": new_on, "signed_in_new": signed})
-    record("7", ok, "corrections and newsletter (contact form retired, SITE step 61): same fields, endpoint and confirmation as the baseline build; no token", [name])
+    name = write(out, "check7_forms.json", {"comparisons": comparisons, "baseline": old, "new": new, "signed_in_new": signed})
+    record("7", ok, "newsletter (contact form retired, SITE step 61; corrections form retired, CODE-AOID2-165): same fields, endpoint and confirmation as the baseline build; no token", [name])
     return comparisons
 
 
