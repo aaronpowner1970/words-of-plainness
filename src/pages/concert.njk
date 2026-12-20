@@ -1,13 +1,15 @@
 ---
 layout: layouts/base.njk
 title: Concert Hall
-description: "Experience the Words of Plainness musical suites — sacred performances of narrator and orchestra."
+description: "Experience the Words of Plainness musical suites and spoken-word works — sacred performances of narrator and orchestra."
 permalink: /concert/
 ---
 
 {% block styles %}
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/concert-hall.css">
+<link rel="stylesheet" href="/css/concert-hall.css?v={{ site.version }}">
+<link rel="stylesheet" href="/css/wop-player.css?v={{ site.version }}">
+<link rel="stylesheet" href="/css/video-modal.css?v={{ site.version }}">
 {% endblock %}
 
 <div class="concert-lobby">
@@ -21,7 +23,7 @@ permalink: /concert/
 
   <div class="concert-lobby-body">
     <div class="concert-lobby-intro">
-      <p>Each suite is a complete musical experience — a sacred reading performed by narrator and orchestra, designed to be heard from beginning to end.</p>
+      <p>Each performance is a complete musical experience — a sacred reading performed by narrator and orchestra, designed to be heard from beginning to end.</p>
     </div>
 
     <div class="concert-card-grid">
@@ -62,7 +64,70 @@ permalink: /concert/
         {% endif %}
       {% endfor %}
     </div>
+
+    {#- Single Performances (MUSIC step 39, CODE-MUSIC-18). Not a suite: no
+        concertList entry, no /concert/<slug>/ page. The recording, video,
+        duration and synced text come from the ministryMusic.json entry
+        (one source); Listen plays it in place in the built-in player
+        (js/wop-player.js), Watch opens the shared video pop-up
+        (partials/video-modal.njk). The card itself is not a link. -#}
+    {%- set pf = ministryMusic.collection | findWhere("file", "AN_04_Plainness_Favoring_Poetic_Declaration.mp3") %}
+    {%- if pf %}
+    {%- set pfDur = pf.duration.split(":") %}
+    <section class="concert-group" aria-labelledby="concertSinglesHeading">
+      <h2 class="concert-group-heading" id="concertSinglesHeading">Single Performances</h2>
+      <div class="concert-card-grid">
+        <div class="concert-card concert-card--single">
+          <div class="concert-card-inner">
+            <div class="concert-card-text">
+              <div class="concert-card-type">Spoken Word and Orchestra</div>
+              <h3 class="concert-card-title">Plainness Favoring</h3>
+              <p class="concert-card-subtitle">A Poetic Declaration of My Calling to His Ministry</p>
+              <div class="concert-card-meta">
+                <time class="concert-card-movements" datetime="PT{{ pfDur[0] }}M{{ pfDur[1] }}S">{{ pf.duration }}</time>
+              </div>
+              <p class="concert-card-credit">Narration: Aaron John Powner</p>
+              <p class="concert-card-credit">Music: Themes drawn from the pitch of the author's own spoken reading, orchestrated with Claude in ACE Studio</p>
+            </div>
+            <div class="concert-card-thumb" style="background-image: url('https://media.wordsofplainness.org/images/Plainness_Favoring_card_thumb.jpg')"></div>
+          </div>
+          <div class="concert-card-actions">
+            <button type="button" class="concert-card-btn" data-concert-listen
+                    data-play-file="{{ pf.file }}"
+                    aria-label="Listen to Plainness Favoring">
+              <svg class="concert-card-btn-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>
+              <span>Listen</span>
+            </button>
+            {%- if pf.youtubeId %}
+            <button type="button" class="concert-card-btn" data-action="watch"
+                    data-youtube-id="{{ pf.youtubeId }}" data-video-title="Plainness Favoring"
+                    aria-label="Watch the video of Plainness Favoring"
+                    aria-haspopup="dialog">
+              <svg class="concert-card-btn-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.033 9.44a.647.647 0 0 1 0 1.12l-4.065 2.352a.645.645 0 0 1-.968-.56V7.648a.645.645 0 0 1 .968-.56z"/><path d="M12 17v4"/><path d="M8 21h8"/><rect x="2" y="3" width="20" height="14" rx="2"/></svg>
+              <span>Watch</span>
+            </button>
+            {%- endif %}
+          </div>
+        </div>
+      </div>
+    </section>
+    {%- endif %}
   </div>
 </div>
+
+{% include "partials/video-modal.njk" %}
+<script>window.WOP_MUSIC_CATALOG = {{ collections.chapters | musicCatalog | safe }};</script>
+<script src="/js/wop-player.js?v={{ site.version }}" defer></script>
+<script src="/js/video-modal.js?v={{ site.version }}" defer></script>
+<script>
+// Listen: play the single performance in place in the built-in player. One
+// track, no queue, so it stops when it ends; the player opens and follows
+// the synced text and honours a visitor's listen-only choice itself.
+document.addEventListener('click', function (e) {
+    var btn = e.target.closest && e.target.closest('[data-concert-listen]');
+    if (!btn || !window.WopPlayer) return;
+    window.WopPlayer.play(btn.getAttribute('data-play-file'));
+});
+</script>
 
 {% block scripts %}{% endblock %}

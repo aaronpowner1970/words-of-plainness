@@ -1317,3 +1317,87 @@
     display: none; /* too long on small screens — drop the hint */
   }
 }
+
+/* =========================================
+   LOBBY — Single Performances (MUSIC step 39, CODE-MUSIC-18)
+   A second group below the suite cards. Its card wears the suite card's
+   colour, type and spacing, but is not a link: only its Listen and Watch
+   buttons act, so it does not lift or light up on hover.
+   ========================================= */
+
+.concert-group {
+  margin-top: var(--space-xl);
+}
+
+.concert-group-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  font-weight: 600;
+  color: var(--concert-gold);
+  letter-spacing: 0.04em;
+  text-align: center;
+  margin: 0 0 var(--space-lg);
+}
+
+.concert-card--single:hover {
+  border-color: rgba(201, 168, 76, 0.2);
+  box-shadow: none;
+  transform: none;
+}
+
+.concert-card--single:hover .concert-card-thumb {
+  border-color: rgba(201, 168, 76, 0.18);
+}
+
+.concert-card--single .concert-card-meta {
+  margin-bottom: var(--space-sm);
+}
+
+.concert-card-credit {
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--concert-cream);
+  opacity: 0.75;
+  margin: 0 0 0.35rem;
+}
+
+.concert-card-actions {
+  display: flex;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.concert-card-btn {
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  background: transparent;
+  color: var(--concert-gold);
+  border: 1px solid var(--concert-gold);
+  border-radius: var(--radius-md, 8px);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.concert-card-btn:hover {
+  background: var(--concert-gold);
+  color: var(--concert-brown);
+}
+
+.concert-card-btn:focus-visible {
+  outline: 2px solid var(--concert-gold);
+  outline-offset: 3px;
+}
+
+.concert-card-btn-icon {
+  flex-shrink: 0;
+}
