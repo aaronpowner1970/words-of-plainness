@@ -60,7 +60,9 @@ const A10_SECOND_EDITION = ['s21'];
    dropped with the switch OFF and its marker stripped with the switch ON (A09 s8, links to s13 and s30).
    AOID2 step 132 (CODE-AOID2-78): a cross-reference may also carry `label_first_edition`, handled exactly as `title_first_edition`
    (the "See Article 1" labels that become "See the Prologue" in the Second Edition). Articles 2, 4 and 6 now go through the same
-   First Edition restore as the others, so their panel comments, anchors and cross-references can carry the markers too. */
+   First Edition restore as the others, so their panel comments, anchors and cross-references can carry the markers too.
+   AOID2 step 436 (CODE-AOID2-169): a cross-reference may also carry `href_first_edition`, handled exactly as `title_first_edition`
+   (the Prologue s7 companion entry, re-pointed to Merognosticism #the-word in the Second Edition). */
 const ANCHOR_FIELDS = ['ref', 'text', 'comment'];
 const isAnchorMarker = (k) => k === 'second_edition' || k === 'first_edition_only' || ANCHOR_FIELDS.some((f) => k === f + '_first_edition');
 const firstEditionAnchor = (a) => {
@@ -74,9 +76,10 @@ const firstEditionAnchor = (a) => {
 const firstEditionCrossref = (c) => {
   const out = {};
   for (const [k, v] of Object.entries(c)) {
-    if (k === 'title_first_edition' || k === 'label_first_edition' || k === 'second_edition') continue;
+    if (k === 'title_first_edition' || k === 'label_first_edition' || k === 'href_first_edition' || k === 'second_edition') continue;
     if (k === 'title' && c.title_first_edition !== undefined) out[k] = c.title_first_edition;
     else if (k === 'label' && c.label_first_edition !== undefined) out[k] = c.label_first_edition;
+    else if (k === 'href' && c.href_first_edition !== undefined) out[k] = c.href_first_edition;
     else out[k] = v;
   }
   return out;
@@ -99,7 +102,7 @@ const secondEditionAnchor = (a) => {
   return out;
 };
 const secondEditionCrossref = (c) => {
-  const { title_first_edition, label_first_edition, second_edition, ...rest } = c;
+  const { title_first_edition, label_first_edition, href_first_edition, second_edition, ...rest } = c;
   return rest;
 };
 const secondEditionSpan = (s) => {

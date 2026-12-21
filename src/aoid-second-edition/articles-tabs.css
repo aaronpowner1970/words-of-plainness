@@ -185,3 +185,21 @@
 .an-notes ul { margin: 0; padding-left: 1.2rem; }
 .an-notes li { margin: 0 0 .5rem; overflow-wrap: anywhere; }
 .an-notes-family { font-weight: 700; }
+
+/* Footnote markers and lines (AOID2 step 436, CODE-AOID2-169). An invisible tap area of 44 x 44 CSS px around every
+   marker; it takes no space, so the glyph and the line spacing are unchanged (articles-tabs.js passes a tap on a
+   neighbouring word to that word). A footnote line reached from its marker is highlighted briefly. */
+.article-fnmark { position: relative; }
+.article-fnmark::before { content: ""; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
+/* A raised marker would add about 2.5px to the line it sits on. The companion markers (plain glyphs until step 436) take no
+   line height, so their lines keep the spacing they had; the two disclosure markers (Of God, Of Covenants and Commitments)
+   keep theirs exactly as before. */
+.article-body sup:has(> a.article-fnmark):not(:has(> a[href="#a02-fn"], > a[href="#a11-fn"])) { line-height: 0; }
+.article-fnmark, .article-footnote[id] { scroll-margin-top: 130px; }
+.article-footnote--arrived { animation: an-fn-arrived 1.8s ease-out; }
+@keyframes an-fn-arrived { 0%, 35% { background: rgba(196,148,58,0.22); border-color: var(--gold-primary, #C4943A); } 100% { background: rgba(196,148,58,0.05); } }
+@media (prefers-reduced-motion: reduce) { .article-footnote--arrived { animation: none; transition: none; outline: 2px solid rgba(196,148,58,0.55); } }
+/* The span panel's companion reading (approved file, "Marker usability", item 2): a full-width link whose whole
+   wording shows, label above title. */
+.ap-crossref-link[href^="https://www.wordsofplainness.org/studies/"] { flex-direction: column; align-items: flex-start; gap: .2rem; }
+.ap-crossref-link[href^="https://www.wordsofplainness.org/studies/"] .ap-crossref-title { white-space: normal; overflow: visible; }

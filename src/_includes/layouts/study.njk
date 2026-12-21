@@ -55,7 +55,31 @@
 {% endif %}{% endblock %}
 
 {% block scripts %}
-{% if narration %}<script>
+{% if narration and aoidSecondEdition.on and narrationHold %}{#- AOID2 step 436 (CODE-AOID2-169): the narration no longer matches
+   the page, so the Read Aloud button is shown disabled until it is re-recorded; nothing is loaded or played. -#}
+<style>.study-read-aloud-trigger[disabled], .study-read-aloud-trigger[disabled]:hover { opacity: .45; cursor: not-allowed; background: rgba(26, 18, 11, 0.75); border-color: var(--gold-primary); box-shadow: none; color: var(--gold-primary); transform: none; }</style>
+<script>
+(function () {
+    var pageHeader = document.querySelector('.page-header');
+    if (!pageHeader) { return; }
+    var label = {{ narrationHold | dump | safe }};
+    var b = document.createElement('button');
+    b.className = 'study-read-aloud-trigger';
+    b.type = 'button';
+    b.disabled = true;
+    b.title = label;
+    b.setAttribute('aria-label', label);
+    b.innerHTML =
+        '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>' +
+            '<path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>' +
+            '<path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>' +
+        '</svg>' +
+        '<span>Read Aloud</span>';
+    pageHeader.appendChild(b);
+})();
+</script>
+{% elif narration %}<script>
 window.STUDY_AUDIO_CONFIG = {
     {% if narration %}
     narrationUrl: 'https://media.wordsofplainness.org/web/{{ narration }}',

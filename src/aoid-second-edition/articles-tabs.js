@@ -293,3 +293,85 @@
     window.addEventListener('load', function () { sections.forEach(tidy); fromHash(); });
     fromHash();
 })();
+
+/* ============================================================
+   Footnote markers  (AOID2 step 436, CODE-AOID2-169; approved file
+   WoP_AOID2_CompanionFootnotes_APPROVED_20261221.md, "Marker usability", item 1)
+
+     - Every footnote marker (a.article-fnmark: the companion markers and the disclosure markers) has an invisible
+       tap area of at least 44 x 44 CSS px (articles-tabs.css). The glyph and the line spacing are unchanged.
+     - That tap area overlaps the words beside the marker. A tap whose point lies on a letter of one of those
+       words is passed to that word, so a tap on the words next to a marker still opens the span's panel; only a
+       tap on the glyph itself, or on the empty space around it, follows the marker. Keyboard activation always
+       follows the marker.
+     - Following a marker brings its footnote line into view with a brief highlight (a steady outline instead when
+       the reader prefers reduced motion). The line's back link (↩) returns to the marker.
+   It changes nothing inside .article-body.
+   ============================================================ */
+(function () {
+    'use strict';
+
+    // The element whose text has a letter (not a space) under the point (x, y), or null.
+    function letterAt(x, y) {
+        var node = null, offset = 0;
+        if (document.caretPositionFromPoint) {
+            var p = document.caretPositionFromPoint(x, y);
+            if (p) { node = p.offsetNode; offset = p.offset; }
+        } else if (document.caretRangeFromPoint) {
+            var r = document.caretRangeFromPoint(x, y);
+            if (r) { node = r.startContainer; offset = r.startOffset; }
+        }
+        if (!node || node.nodeType !== 3) { return null; }
+        for (var i = Math.max(0, offset - 1); i <= Math.min(node.length - 1, offset); i++) {
+            if (!/\S/.test(node.data.charAt(i))) { continue; }
+            var range = document.createRange();
+            range.setStart(node, i);
+            range.setEnd(node, i + 1);
+            var rects = range.getClientRects();
+            for (var k = 0; k < rects.length; k++) {
+                var b = rects[k];
+                if (x >= b.left && x <= b.right && y >= b.top && y <= b.bottom) { return node.parentElement; }
+            }
+        }
+        return null;
+    }
+
+    // Capture on window runs before the panel's own click handler (articles-panel.js, capture on document).
+    window.addEventListener('click', function (e) {
+        var mark = e.target.closest && e.target.closest('a.article-fnmark');
+        if (!mark || e.detail === 0) { return; }
+        var g = mark.getBoundingClientRect();
+        var x = e.clientX, y = e.clientY;
+        if (x >= g.left - 1 && x <= g.right + 1 && y >= g.top - 1 && y <= g.bottom + 1) { return; }
+        mark.style.pointerEvents = 'none';
+        var word = letterAt(x, y);
+        mark.style.pointerEvents = '';
+        if (!word || mark.contains(word)) { return; }
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        word.click();
+    }, true);
+
+    function arrived(fn) {
+        fn.classList.remove('article-footnote--arrived');
+        void fn.offsetWidth;
+        fn.classList.add('article-footnote--arrived');
+        clearTimeout(fn.wopArrivedTimer);
+        fn.wopArrivedTimer = setTimeout(function () { fn.classList.remove('article-footnote--arrived'); }, 2000);
+    }
+    function fromHash() {
+        var id;
+        try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
+        var el = id && document.getElementById(id);
+        if (el && el.classList.contains('article-footnote')) { arrived(el); }
+    }
+    document.addEventListener('click', function (e) {
+        var mark = e.target.closest && e.target.closest('a.article-fnmark');
+        if (!mark || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { return; }
+        var href = mark.getAttribute('href') || '';
+        var fn = href.charAt(0) === '#' ? document.getElementById(href.slice(1)) : null;
+        if (fn) { setTimeout(function () { arrived(fn); }, 0); }
+    });
+    window.addEventListener('hashchange', fromHash);
+    fromHash();
+})();
