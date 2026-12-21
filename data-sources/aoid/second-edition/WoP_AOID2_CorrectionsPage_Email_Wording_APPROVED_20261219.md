@@ -24,7 +24,7 @@ Page title: Help Us Read Your Tradition Rightly
 > - **The adopted text and its citation.** For example, "Augsburg Confession, Article VII" or "Book of Discipline 2024, ¶161.D."
 > - **What we misread or missed.** Tell us what the text says and how our reading should change.
 > Three more help us find it sooner:
-> - **Your tradition, and your church or denomination.** For example, "Lutheran Church-Missouri Synod" or "Greek Orthodox Archdiocese of America."
+> - **Your tradition, and your church or denomination.** For example, "Lutheran Church–Missouri Synod" or "Greek Orthodox Archdiocese of America."
 > - **The teaching you are writing about.** The Article, and the teaching if you know it.
 > - **A link to the text,** if it is online.
 > If tapping the address doesn't open an email program on your device, copy it and write to us from whatever email service you use.
@@ -33,7 +33,7 @@ Page title: Help Us Read Your Tradition Rightly
 
 Subject: Correction to the Articles
 
-Body, one heading per line, each followed by a blank line for the answer:
+Body, one heading per line, each followed by a blank line for the answer (a blank line also follows an answer that is filled in):
 1. The adopted text and its citation:
 2. What you misread or missed:
 3. My tradition, and my church or denomination:

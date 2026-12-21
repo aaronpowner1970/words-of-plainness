@@ -23,7 +23,7 @@ Import it from any test:
 from urllib.parse import urlparse
 
 # The ministry's form API. No page load and no reader action may reach it; only a
-# submitted contact, corrections or newsletter form does.
+# submitted contact or newsletter form does.
 API_HOSTS = {"apowner.pythonanywhere.com"}
 
 # Every page.

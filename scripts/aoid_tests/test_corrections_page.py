@@ -140,9 +140,11 @@ def expected_email():
 
 
 def body_for(teaching=""):
-    """The decoded body: each heading on its own line, followed by its answer line (line 4 pre-filled)."""
+    """The decoded body: each heading on its own line, followed by its answer line (line 4 pre-filled), then a
+    blank line; a filled-in answer is followed by a blank line too (AOID2 step 415, fix 2)."""
     _, headings = expected_email()
-    return "".join(h + "\r\n" + (teaching if h == TEACHING_HEADING else "") + "\r\n" for h in headings)
+    return "".join(h + "\r\n" + (teaching + "\r\n" if teaching and h == TEACHING_HEADING else "") + "\r\n"
+                   for h in headings)
 
 
 def decode_mailto(href):
@@ -271,6 +273,9 @@ def test_prefill_from_an_article_link(page, server, query, teaching):
     addr, params = decode_mailto(mail_href(page))
     assert addr == ADDRESS and params["subject"] == "Correction to the Articles"
     assert params["body"] == body_for(teaching)
+    _, headings = expected_email()
+    assert params["body"].split("\r\n") == [
+        headings[0], "", headings[1], "", headings[2], "", headings[3], teaching, "", headings[4], "", ""]
     # The teaching sits only in the link: the page's own text is unchanged.
     assert TEACHING_HEADING not in page.inner_text(".cf")
     assert "evilid" not in mail_href(page) and "evilid" not in page.content()

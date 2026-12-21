@@ -4,7 +4,8 @@
     "Every verse that a ref or ref_first_edition in src/_data/apparatusData.json names, read from churchofjesuschrist.org/study/scriptures (English), one chapter page at a time, from the page's own HTML (no model or reader in between).",
     "Each verse is the page's verse paragraph with the verse number, footnote letters and paragraph marks (¶) left out; words, punctuation and printed brackets are as the page prints them. Small capitals (LORD) are lower-case letters in the page's markup and are stored that way; the check ignores case.",
     "Verse text in apparatusData.json is copied from here, never written from memory. A new reference needs its verses added here first, read from the Church's page, with the source address and the date read.",
-    "This folder is outside src/, so the site build does not publish it."
+    "This folder is outside src/, so the site build does not publish it.",
+    "A verse added to a chapter after the chapter was first read carries its own read date in that chapter's \"added_read\" (verse number to date); the chapter's \"read\" is the date its other verses were read (CODE-AOID2-168)."
   ],
   "books": {
     "Genesis": {
@@ -68,6 +69,13 @@
       }
     },
     "Leviticus": {
+      "16": {
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/ot/lev/16?lang=eng",
+        "read": "2026-12-21",
+        "verses": {
+          "30": "For on that day shall the priest make an atonement for you, to cleanse you, that ye may be clean from all your sins before the Lord."
+        }
+      },
       "19": {
         "source": "https://www.churchofjesuschrist.org/study/scriptures/ot/lev/19?lang=eng",
         "read": "2026-12-20",
@@ -592,6 +600,20 @@
       }
     },
     "Ezekiel": {
+      "18": {
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/ot/ezek/18?lang=eng",
+        "read": "2026-12-21",
+        "verses": {
+          "4": "Behold, all souls are mine; as the soul of the father, so also the soul of the son is mine: the soul that sinneth, it shall die."
+        }
+      },
+      "33": {
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/ot/ezek/33?lang=eng",
+        "read": "2026-12-21",
+        "verses": {
+          "11": "Say unto them, As I live, saith the Lord God, I have no pleasure in the death of the wicked; but that the wicked turn from his way and live: turn ye, turn ye from your evil ways; for why will ye die, O house of Israel?"
+        }
+      },
       "34": {
         "source": "https://www.churchofjesuschrist.org/study/scriptures/ot/ezek/34?lang=eng",
         "read": "2026-12-20",
@@ -624,11 +646,37 @@
       }
     },
     "Hosea": {
+      "1": {
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/ot/hosea/1?lang=eng",
+        "read": "2026-12-21",
+        "verses": {
+          "10": "Yet the number of the children of Israel shall be as the sand of the sea, which cannot be measured nor numbered; and it shall come to pass, that in the place where it was said unto them, Ye are not my people, there it shall be said unto them, Ye are the sons of the living God."
+        }
+      },
       "4": {
         "source": "https://www.churchofjesuschrist.org/study/scriptures/ot/hosea/4?lang=eng",
         "read": "2026-12-20",
         "verses": {
           "6": "My people are destroyed for lack of knowledge: because thou hast rejected knowledge, I will also reject thee, that thou shalt be no priest to me: seeing thou hast forgotten the law of thy God, I will also forget thy children."
+        }
+      }
+    },
+    "Jonah": {
+      "4": {
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/ot/jonah/4?lang=eng",
+        "read": "2026-12-21",
+        "verses": {
+          "1": "But it displeased Jonah exceedingly, and he was very angry.",
+          "2": "And he prayed unto the Lord, and said, I pray thee, O Lord, was not this my saying, when I was yet in my country? Therefore I fled before unto Tarshish: for I knew that thou art a gracious God, and merciful, slow to anger, and of great kindness, and repentest thee of the evil.",
+          "3": "Therefore now, O Lord, take, I beseech thee, my life from me; for it is better for me to die than to live.",
+          "4": "Then said the Lord, Doest thou well to be angry?",
+          "5": "So Jonah went out of the city, and sat on the east side of the city, and there made him a booth, and sat under it in the shadow, till he might see what would become of the city.",
+          "6": "And the Lord God prepared a gourd, and made it to come up over Jonah, that it might be a shadow over his head, to deliver him from his grief. So Jonah was exceeding glad of the gourd.",
+          "7": "But God prepared a worm when the morning rose the next day, and it smote the gourd that it withered.",
+          "8": "And it came to pass, when the sun did arise, that God prepared a vehement east wind; and the sun beat upon the head of Jonah, that he fainted, and wished in himself to die, and said, It is better for me to die than to live.",
+          "9": "And God said to Jonah, Doest thou well to be angry for the gourd? And he said, I do well to be angry, even unto death.",
+          "10": "Then said the Lord, Thou hast had pity on the gourd, for the which thou hast not laboured, neither madest it grow; which came up in a night, and perished in a night:",
+          "11": "And should not I spare Nineveh, that great city, wherein are more than sixscore thousand persons that cannot discern between their right hand and their left hand; and also much cattle?"
         }
       }
     },
@@ -791,11 +839,15 @@
       "10": {
         "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/10?lang=eng",
         "read": "2026-12-20",
+        "added_read": {
+          "31": "2026-12-21"
+        },
         "verses": {
           "7": "And as ye go, preach, saying, The kingdom of heaven is at hand.",
           "8": "Heal the sick, cleanse the lepers, raise the dead, cast out devils: freely ye have received, freely give.",
           "29": "Are not two sparrows sold for a farthing? and one of them shall not fall on the ground without your Father.",
           "30": "But the very hairs of your head are all numbered.",
+          "31": "Fear ye not therefore, ye are of more value than many sparrows.",
           "32": "Whosoever therefore shall confess me before men, him will I confess also before my Father which is in heaven.",
           "38": "And he that taketh not his cross, and followeth after me, is not worthy of me.",
           "39": "He that findeth his life shall lose it: and he that loseth his life for my sake shall find it."
@@ -838,9 +890,13 @@
       "16": {
         "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/16?lang=eng",
         "read": "2026-12-20",
+        "added_read": {
+          "26": "2026-12-21"
+        },
         "verses": {
           "24": "Then said Jesus unto his disciples, If any man will come after me, let him deny himself, and take up his cross, and follow me.",
-          "25": "For whosoever will save his life shall lose it: and whosoever will lose his life for my sake shall find it."
+          "25": "For whosoever will save his life shall lose it: and whosoever will lose his life for my sake shall find it.",
+          "26": "For what is a man profited, if he shall gain the whole world, and lose his own soul? or what shall a man give in exchange for his soul?"
         }
       },
       "18": {
@@ -866,6 +922,13 @@
           "6": "Wherefore they are no more twain, but one flesh. What therefore God hath joined together, let not man put asunder."
         }
       },
+      "20": {
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/20?lang=eng",
+        "read": "2026-12-21",
+        "verses": {
+          "28": "Even as the Son of man came not to be ministered unto, but to minister, and to give his life a ransom for many."
+        }
+      },
       "21": {
         "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/21?lang=eng",
         "read": "2026-12-20",
@@ -887,8 +950,12 @@
       "23": {
         "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/23?lang=eng",
         "read": "2026-12-20",
+        "added_read": {
+          "11": "2026-12-21"
+        },
         "verses": {
           "4": "For they bind heavy burdens and grievous to be borne, and lay them on men’s shoulders; but they themselves will not move them with one of their fingers.",
+          "11": "But he that is greatest among you shall be your servant.",
           "13": "But woe unto you, scribes and Pharisees, hypocrites! for ye shut up the kingdom of heaven against men: for ye neither go in yourselves, neither suffer ye them that are entering to go in.",
           "23": "Woe unto you, scribes and Pharisees, hypocrites! for ye pay tithe of mint and anise and cummin, and have omitted the weightier matters of the law, judgment, mercy, and faith: these ought ye to have done, and not to leave the other undone.",
           "37": "O Jerusalem, Jerusalem, thou that killest the prophets, and stonest them which are sent unto thee, how often would I have gathered thy children together, even as a hen gathereth her chickens under her wings, and ye would not!"
@@ -1327,8 +1394,14 @@
       "13": {
         "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/13?lang=eng",
         "read": "2026-12-20",
+        "added_read": {
+          "13": "2026-12-21",
+          "14": "2026-12-21"
+        },
         "verses": {
           "1": "Now before the feast of the passover, when Jesus knew that his hour was come that he should depart out of this world unto the Father, having loved his own which were in the world, he loved them unto the end.",
+          "13": "Ye call me Master and Lord: and ye say well; for so I am.",
+          "14": "If I then, your Lord and Master, have washed your feet; ye also ought to wash one another’s feet.",
           "34": "A new commandment I give unto you, That ye love one another; as I have loved you, that ye also love one another.",
           "35": "By this shall all men know that ye are my disciples, if ye have love one to another."
         }
@@ -1498,6 +1571,9 @@
       "17": {
         "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/acts/17?lang=eng",
         "read": "2026-12-20",
+        "added_read": {
+          "30": "2026-12-21"
+        },
         "verses": {
           "11": "These were more noble than those in Thessalonica, in that they received the word with all readiness of mind, and searched the scriptures daily, whether those things were so.",
           "22": "Then Paul stood in the midst of Mars’ hill, and said, Ye men of Athens, I perceive that in all things ye are too superstitious.",
@@ -1507,7 +1583,8 @@
           "26": "And hath made of one blood all nations of men for to dwell on all the face of the earth, and hath determined the times before appointed, and the bounds of their habitation;",
           "27": "That they should seek the Lord, if haply they might feel after him, and find him, though he be not far from every one of us:",
           "28": "For in him we live, and move, and have our being; as certain also of your own poets have said, For we are also his offspring.",
-          "29": "Forasmuch then as we are the offspring of God, we ought not to think that the Godhead is like unto gold, or silver, or stone, graven by art and man’s device."
+          "29": "Forasmuch then as we are the offspring of God, we ought not to think that the Godhead is like unto gold, or silver, or stone, graven by art and man’s device.",
+          "30": "And the times of this ignorance God winked at; but now commandeth all men every where to repent:"
         }
       },
       "20": {
@@ -1557,22 +1634,32 @@
       "5": {
         "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/rom/5?lang=eng",
         "read": "2026-12-20",
+        "added_read": {
+          "10": "2026-12-21",
+          "11": "2026-12-21"
+        },
         "verses": {
           "1": "Therefore being justified by faith, we have peace with God through our Lord Jesus Christ:",
           "3": "And not only so, but we glory in tribulations also: knowing that tribulation worketh patience;",
           "4": "And patience, experience; and experience, hope:",
           "5": "And hope maketh not ashamed; because the love of God is shed abroad in our hearts by the Holy Ghost which is given unto us.",
           "8": "But God commendeth his love toward us, in that, while we were yet sinners, Christ died for us.",
+          "10": "For if, when we were enemies, we were reconciled to God by the death of his Son, much more, being reconciled, we shall be saved by his life.",
+          "11": "And not only so, but we also joy in God through our Lord Jesus Christ, by whom we have now received the atonement.",
           "12": "Wherefore, as by one man sin entered into the world, and death by sin; and so death passed upon all men, for that all have sinned:"
         }
       },
       "6": {
         "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/rom/6?lang=eng",
         "read": "2026-12-20",
+        "added_read": {
+          "23": "2026-12-21"
+        },
         "verses": {
           "1": "What shall we say then? Shall we continue in sin, that grace may abound?",
           "2": "God forbid. How shall we, that are dead to sin, live any longer therein?",
-          "9": "Knowing that Christ being raised from the dead dieth no more; death hath no more dominion over him."
+          "9": "Knowing that Christ being raised from the dead dieth no more; death hath no more dominion over him.",
+          "23": "For the wages of sin is death; but the gift of God is eternal life through Jesus Christ our Lord."
         }
       },
       "7": {
@@ -1839,10 +1926,16 @@
       "5": {
         "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/2-cor/5?lang=eng",
         "read": "2026-12-20",
+        "added_read": {
+          "18": "2026-12-21",
+          "19": "2026-12-21"
+        },
         "verses": {
           "7": "(For we walk by faith, not by sight:)",
           "10": "For we must all appear before the judgment seat of Christ; that every one may receive the things done in his body, according to that he hath done, whether it be good or bad.",
           "17": "Therefore if any man be in Christ, he is a new creature: old things are passed away; behold, all things are become new.",
+          "18": "And all things are of God, who hath reconciled us to himself by Jesus Christ, and hath given to us the ministry of reconciliation;",
+          "19": "To wit, that God was in Christ, reconciling the world unto himself, not imputing their trespasses unto them; and hath committed unto us the word of reconciliation.",
           "21": "For he hath made him to be sin for us, who knew no sin; that we might be made the righteousness of God in him."
         }
       },
@@ -1975,6 +2068,9 @@
       "4": {
         "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/eph/4?lang=eng",
         "read": "2026-12-20",
+        "added_read": {
+          "18": "2026-12-21"
+        },
         "verses": {
           "3": "Endeavouring to keep the unity of the Spirit in the bond of peace.",
           "4": "There is one body, and one Spirit, even as ye are called in one hope of your calling;",
@@ -1983,6 +2079,7 @@
           "13": "Till we all come in the unity of the faith, and of the knowledge of the Son of God, unto a perfect man, unto the measure of the stature of the fulness of Christ:",
           "14": "That we henceforth be no more children, tossed to and fro, and carried about with every wind of doctrine, by the sleight of men, and cunning craftiness, whereby they lie in wait to deceive;",
           "15": "But speaking the truth in love, may grow up into him in all things, which is the head, even Christ:",
+          "18": "Having the understanding darkened, being alienated from the life of God through the ignorance that is in them, because of the blindness of their heart:",
           "25": "Wherefore putting away lying, speak every man truth with his neighbour: for we are members one of another.",
           "28": "Let him that stole steal no more: but rather let him labour, working with his hands the thing which is good, that he may have to give to him that needeth.",
           "32": "And be ye kind one to another, tenderhearted, forgiving one another, even as God for Christ’s sake hath forgiven you."
@@ -2193,6 +2290,9 @@
       "2": {
         "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/titus/2?lang=eng",
         "read": "2026-12-20",
+        "added_read": {
+          "14": "2026-12-21"
+        },
         "verses": {
           "1": "But speak thou the things which become sound doctrine:",
           "7": "In all things shewing thyself a pattern of good works: in doctrine shewing uncorruptness, gravity, sincerity,",
@@ -2200,7 +2300,8 @@
           "10": "Not purloining, but shewing all good fidelity; that they may adorn the doctrine of God our Saviour in all things.",
           "11": "For the grace of God that bringeth salvation hath appeared to all men,",
           "12": "Teaching us that, denying ungodliness and worldly lusts, we should live soberly, righteously, and godly, in this present world;",
-          "13": "Looking for that blessed hope, and the glorious appearing of the great God and our Saviour Jesus Christ;"
+          "13": "Looking for that blessed hope, and the glorious appearing of the great God and our Saviour Jesus Christ;",
+          "14": "Who gave himself for us, that he might redeem us from all iniquity, and purify unto himself a peculiar people, zealous of good works."
         }
       },
       "3": {
@@ -2219,6 +2320,14 @@
           "1": "God, who at sundry times and in divers manners spake in time past unto the fathers by the prophets,",
           "2": "Hath in these last days spoken unto us by his Son, whom he hath appointed heir of all things, by whom also he made the worlds;",
           "3": "Who being the brightness of his glory, and the express image of his person, and upholding all things by the word of his power, when he had by himself purged our sins, sat down on the right hand of the Majesty on high;"
+        }
+      },
+      "2": {
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/heb/2?lang=eng",
+        "read": "2026-12-21",
+        "verses": {
+          "14": "Forasmuch then as the children are partakers of flesh and blood, he also himself likewise took part of the same; that through death he might destroy him that had the power of death, that is, the devil;",
+          "15": "And deliver them who through fear of death were all their lifetime subject to bondage."
         }
       },
       "4": {
@@ -2454,10 +2563,16 @@
       "1": {
         "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/1-jn/1?lang=eng",
         "read": "2026-12-20",
+        "added_read": {
+          "6": "2026-12-21",
+          "7": "2026-12-21"
+        },
         "verses": {
           "1": "That which was from the beginning, which we have heard, which we have seen with our eyes, which we have looked upon, and our hands have handled, of the Word of life;",
           "2": "(For the life was manifested, and we have seen it, and bear witness, and shew unto you that eternal life, which was with the Father, and was manifested unto us;)",
           "3": "That which we have seen and heard declare we unto you, that ye also may have fellowship with us: and truly our fellowship is with the Father, and with his Son Jesus Christ.",
+          "6": "If we say that we have fellowship with him, and walk in darkness, we lie, and do not the truth:",
+          "7": "But if we walk in the light, as he is in the light, we have fellowship one with another, and the blood of Jesus Christ his Son cleanseth us from all sin.",
           "8": "If we say that we have no sin, we deceive ourselves, and the truth is not in us.",
           "9": "If we confess our sins, he is faithful and just to forgive us our sins, and to cleanse us from all unrighteousness."
         }
@@ -2801,9 +2916,13 @@
       "4": {
         "source": "https://www.churchofjesuschrist.org/study/scriptures/bofm/jacob/4?lang=eng",
         "read": "2026-12-20",
+        "added_read": {
+          "11": "2026-12-21"
+        },
         "verses": {
           "8": "Behold, great and marvelous are the works of the Lord. How unsearchable are the depths of the mysteries of him; and it is impossible that man should find out all his ways. And no man knoweth of his ways save it be revealed unto him; wherefore, brethren, despise not the revelations of God.",
           "10": "Wherefore, brethren, seek not to counsel the Lord, but to take counsel from his hand. For behold, ye yourselves know that he counseleth in wisdom, and in justice, and in great mercy, over all his works.",
+          "11": "Wherefore, beloved brethren, be reconciled unto him through the atonement of Christ, his Only Begotten Son, and ye may obtain a resurrection, according to the power of the resurrection which is in Christ, and be presented as the first-fruits of Christ unto God, having faith, and obtained a good hope of glory in him before he manifesteth himself in the flesh.",
           "13": "Behold, my brethren, he that prophesieth, let him prophesy to the understanding of men; for the Spirit speaketh the truth and lieth not. Wherefore, it speaketh of things as they really are, and of things as they really will be; wherefore, these things are manifested unto us plainly, for the salvation of our souls. But behold, we are not witnesses alone in these things; for God also spake them unto prophets of old.",
           "14": "But behold, the Jews were a stiffnecked people; and they despised the words of plainness, and killed the prophets, and sought for things that they could not understand. Wherefore, because of their blindness, which blindness came by looking beyond the mark, they must needs fall; for God hath taken away his plainness from them, and delivered unto them many things which they cannot understand, because they desired it. And because they desired it God hath done it, that they may stumble."
         }
@@ -2860,7 +2979,11 @@
       "4": {
         "source": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/4?lang=eng",
         "read": "2026-12-20",
+        "added_read": {
+          "2": "2026-12-21"
+        },
         "verses": {
+          "2": "And they had viewed themselves in their own carnal state, even less than the dust of the earth. And they all cried aloud with one voice, saying: O have mercy, and apply the atoning blood of Christ that we may receive forgiveness of our sins, and our hearts may be purified; for we believe in Jesus Christ, the Son of God, who created heaven and earth, and all things; who shall come down among the children of men.",
           "3": "And it came to pass that after they had spoken these words the Spirit of the Lord came upon them, and they were filled with joy, having received a remission of their sins, and having peace of conscience, because of the exceeding faith which they had in Jesus Christ who should come, according to the words which king Benjamin had spoken unto them.",
           "9": "Believe in God; believe that he is, and that he created all things, both in heaven and in earth; believe that he has all wisdom, and all power, both in heaven and in earth; believe that man doth not comprehend all the things which the Lord can comprehend.",
           "11": "And again I say unto you as I have said before, that as ye have come to the knowledge of the glory of God, or if ye have known of his goodness and have tasted of his love, and have received a remission of your sins, which causeth such exceedingly great joy in your souls, even so I would that ye should remember, and always retain in remembrance, the greatness of God, and your own nothingness, and his goodness and long-suffering towards you, unworthy creatures, and humble yourselves even in the depths of humility, calling on the name of the Lord daily, and standing steadfastly in the faith of that which is to come, which was spoken by the mouth of the angel.",
@@ -2934,9 +3057,13 @@
       "27": {
         "source": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/27?lang=eng",
         "read": "2026-12-20",
+        "added_read": {
+          "29": "2026-12-21"
+        },
         "verses": {
           "25": "And the Lord said unto me: Marvel not that all mankind, yea, men and women, all nations, kindreds, tongues and people, must be born again; yea, born of God, changed from their carnal and fallen state, to a state of righteousness, being redeemed of God, becoming his sons and daughters;",
           "26": "And thus they become new creatures; and unless they do this, they can in nowise inherit the kingdom of God.",
+          "29": "My soul hath been redeemed from the gall of bitterness and bonds of iniquity. I was in the darkest abyss; but now I behold the marvelous light of God. My soul was racked with eternal torment; but I am snatched, and my soul is pained no more.",
           "31": "Yea, every knee shall bow, and every tongue confess before him. Yea, even at the last day, when all men shall stand to be judged of him, then shall they confess that he is God; then shall they confess, who live without God in the world, that the judgment of an everlasting punishment is just upon them; and they shall quake, and tremble, and shrink beneath the glance of his all-searching eye."
         }
       }
@@ -3032,8 +3159,12 @@
       "31": {
         "source": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/31?lang=eng",
         "read": "2026-12-20",
+        "added_read": {
+          "35": "2026-12-21"
+        },
         "verses": {
-          "5": "And now, as the preaching of the word had a great tendency to lead the people to do that which was just—yea, it had had more powerful effect upon the minds of the people than the sword, or anything else, which had happened unto them—therefore Alma thought it was expedient that they should try the virtue of the word of God."
+          "5": "And now, as the preaching of the word had a great tendency to lead the people to do that which was just—yea, it had had more powerful effect upon the minds of the people than the sword, or anything else, which had happened unto them—therefore Alma thought it was expedient that they should try the virtue of the word of God.",
+          "35": "Behold, O Lord, their souls are precious, and many of them are our brethren; therefore, give unto us, O Lord, power and wisdom that we may bring these, our brethren, again unto thee."
         }
       },
       "32": {
@@ -3598,8 +3729,12 @@
       "35": {
         "source": "https://www.churchofjesuschrist.org/study/scriptures/dc-testament/dc/35?lang=eng",
         "read": "2026-12-20",
+        "added_read": {
+          "2": "2026-12-21"
+        },
         "verses": {
-          "1": "Listen to the voice of the Lord your God, even Alpha and Omega, the beginning and the end, whose course is one eternal round, the same today as yesterday, and forever."
+          "1": "Listen to the voice of the Lord your God, even Alpha and Omega, the beginning and the end, whose course is one eternal round, the same today as yesterday, and forever.",
+          "2": "I am Jesus Christ, the Son of God, who was crucified for the sins of the world, even as many as will believe on my name, that they may become the sons of God, even one in me as I am one in the Father, as the Father is one in me, that we may be one."
         }
       },
       "38": {
@@ -3714,6 +3849,9 @@
       "59": {
         "source": "https://www.churchofjesuschrist.org/study/scriptures/dc-testament/dc/59?lang=eng",
         "read": "2026-12-20",
+        "added_read": {
+          "18": "2026-12-21"
+        },
         "verses": {
           "5": "Wherefore, I give unto them a commandment, saying thus: Thou shalt love the Lord thy God with all thy heart, with all thy might, mind, and strength; and in the name of Jesus Christ thou shalt serve him.",
           "6": "Thou shalt love thy neighbor as thyself. Thou shalt not steal; neither commit adultery, nor kill, nor do anything like unto it.",
@@ -3721,6 +3859,7 @@
           "10": "For verily this is a day appointed unto you to rest from your labors, and to pay thy devotions unto the Most High;",
           "11": "Nevertheless thy vows shall be offered up in righteousness on all days and at all times;",
           "12": "But remember that on this, the Lord’s day, thou shalt offer thine oblations and thy sacraments unto the Most High, confessing thy sins unto thy brethren, and before the Lord.",
+          "18": "Yea, all things which come of the earth, in the season thereof, are made for the benefit and the use of man, both to please the eye and to gladden the heart;",
           "23": "But learn that he who doeth the works of righteousness shall receive his reward, even peace in this world, and eternal life in the world to come."
         }
       },
@@ -3772,11 +3911,19 @@
       "84": {
         "source": "https://www.churchofjesuschrist.org/study/scriptures/dc-testament/dc/84?lang=eng",
         "read": "2026-12-20",
+        "added_read": {
+          "49": "2026-12-21",
+          "50": "2026-12-21",
+          "51": "2026-12-21"
+        },
         "verses": {
           "23": "Now this Moses plainly taught to the children of Israel in the wilderness, and sought diligently to sanctify his people that they might behold the face of God;",
           "24": "But they hardened their hearts and could not endure his presence; therefore, the Lord in his wrath, for his anger was kindled against them, swore that they should not enter into his rest while in the wilderness, which rest is the fulness of his glory.",
           "46": "And the Spirit giveth light to every man that cometh into the world; and the Spirit enlighteneth every man through the world, that hearkeneth to the voice of the Spirit.",
           "47": "And every one that hearkeneth to the voice of the Spirit cometh unto God, even the Father.",
+          "49": "And the whole world lieth in sin, and groaneth under darkness and under the bondage of sin.",
+          "50": "And by this you may know they are under the bondage of sin, because they come not unto me.",
+          "51": "For whoso cometh not unto me is under the bondage of sin.",
           "77": "And again I say unto you, my friends, for from henceforth I shall call you friends, it is expedient that I give unto you this commandment, that ye become even as my friends in days when I was with them, traveling to preach the gospel in my power;",
           "88": "And whoso receiveth you, there I will be also, for I will go before your face. I will be on your right hand and on your left, and my Spirit shall be in your hearts, and mine angels round about you, to bear you up."
         }
@@ -3960,6 +4107,14 @@
         "verses": {
           "9": "For I, the Lord, will judge all men according to their works, according to the desire of their hearts."
         }
+      },
+      "138": {
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/dc-testament/dc/138?lang=eng",
+        "read": "2026-12-21",
+        "verses": {
+          "3": "And the great and wonderful love made manifest by the Father and the Son in the coming of the Redeemer into the world;",
+          "23": "And the saints rejoiced in their redemption, and bowed the knee and acknowledged the Son of God as their Redeemer and Deliverer from death and the chains of hell."
+        }
       }
     },
     "Moses": {
@@ -4064,7 +4219,11 @@
       "1": {
         "source": "https://www.churchofjesuschrist.org/study/scriptures/pgp/a-of-f/1?lang=eng",
         "read": "2026-12-20",
+        "added_read": {
+          "2": "2026-12-21"
+        },
         "verses": {
+          "2": "We believe that men will be punished for their own sins, and not for Adam’s transgression.",
           "4": "We believe that the first principles and ordinances of the Gospel are: first, Faith in the Lord Jesus Christ; second, Repentance; third, Baptism by immersion for the remission of sins; fourth, Laying on of hands for the gift of the Holy Ghost.",
           "6": "We believe in the same organization that existed in the Primitive Church, namely, apostles, prophets, pastors, teachers, evangelists, and so forth.",
           "7": "We believe in the gift of tongues, prophecy, revelation, visions, healing, interpretation of tongues, and so forth.",

@@ -44,6 +44,12 @@ const A08_SECOND_EDITION = ['s18', 's19', 's20', 's21'];
    with it ON the marker fields are stripped, so none is ever embedded. */
 const A12_SECOND_EDITION = ['s11', 's12'];
 
+/* AOID2 steps 416 and 419 (CODE-AOID2-168): Article 6 spans s19-s24 (the Atonement sentences) and Article 10 span s21 ("We call you
+   because you, too, are a child of God...") are new, so they are dropped with the switch OFF. The Prologue (A01) now goes through
+   the same First Edition restore as the others (its s12 carries a Second Edition panel comment, `panel_comment_first_edition: ""`). */
+const A06_SECOND_EDITION = ['s19', 's20', 's21', 's22', 's23', 's24'];
+const A10_SECOND_EDITION = ['s21'];
+
 /* Article 9 (CODE-AOID2-46): an anchor with `first_edition_only: true` is the mirror of `second_edition: true`. It stays
    with the switch OFF and is dropped with the switch ON (A09 s4, D&C 35:17-18). The marker is never embedded. */
 /* AOID2 step 104 (CODE-AOID2-65): the commentary corrections reach anchors and cross-references too. An anchor may carry
@@ -106,7 +112,7 @@ const secondEditionSpan = (s) => {
 const mapSpans = (spans, f) => Object.fromEntries(Object.entries(spans).map(([id, s]) => [id, f(s)]));
 
 module.exports = on
-  ? Object.fromEntries(Object.entries(all).map(([key, spans]) => [key, ['A02', 'A03', 'A04', 'A05', 'A06', 'A07', 'A08', 'A09', 'A10', 'A11', 'A12', 'A13'].includes(key) ? mapSpans(spans, secondEditionSpan) : spans]))
+  ? Object.fromEntries(Object.entries(all).map(([key, spans]) => [key, ['A01', 'A02', 'A03', 'A04', 'A05', 'A06', 'A07', 'A08', 'A09', 'A10', 'A11', 'A12', 'A13'].includes(key) ? mapSpans(spans, secondEditionSpan) : spans]))
   : Object.fromEntries(
       Object.entries(all)
         .filter(([key]) => key !== 'A14')
@@ -118,7 +124,9 @@ module.exports = on
           if (key === 'A04') return [key, mapSpans(Object.fromEntries(Object.entries(spans).filter(([id]) => !A04_SECOND_EDITION.includes(id))), firstEditionSpan)];
           if (key === 'A05') return [key, mapSpans(Object.fromEntries(Object.entries(spans).filter(([id]) => !A05_SECOND_EDITION.includes(id))), firstEditionSpan)];
           if (key === 'A13') return [key, mapSpans(Object.fromEntries(Object.entries(spans).filter(([id]) => !A13_SECOND_EDITION.includes(id))), firstEditionSpan)];
-          if (key === 'A02' || key === 'A03' || key === 'A06' || key === 'A07' || key === 'A10') return [key, mapSpans(spans, firstEditionSpan)];
+          if (key === 'A06') return [key, mapSpans(Object.fromEntries(Object.entries(spans).filter(([id]) => !A06_SECOND_EDITION.includes(id))), firstEditionSpan)];
+          if (key === 'A10') return [key, mapSpans(Object.fromEntries(Object.entries(spans).filter(([id]) => !A10_SECOND_EDITION.includes(id))), firstEditionSpan)];
+          if (key === 'A01' || key === 'A02' || key === 'A03' || key === 'A07') return [key, mapSpans(spans, firstEditionSpan)];
           return [key, spans];
         })
     );

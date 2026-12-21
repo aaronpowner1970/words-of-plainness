@@ -70,20 +70,21 @@ else {
   const slot = Number(one(part2, /\bline (\d) is filled in from the link's article and floor parameters/, 'pre-fill line')) - 1;
   if (!headings[slot]) fail('Part 2: the pre-filled line is not one of the headings');
 
-  // One heading per line, each followed by a line for the answer (blank unless pre-filled).
+  // One heading per line, each followed by a line for the answer (blank unless pre-filled). A filled-in answer is
+  // followed by a blank line too, as between the other headings (AOID2 step 415, fix 2; CODE-AOID2-168).
   // Line breaks are CRLF, percent-encoded as %0D%0A, as RFC 6068 asks of a mailto body.
   const CRLF = '\r\n';
-  const body = (teaching) => headings.map((h, k) => h + CRLF + (k === slot ? teaching : '') + CRLF).join('');
+  const body = (teaching) => headings.map((h, k) => h + CRLF + (k === slot && teaching ? teaching + CRLF : '') + CRLF).join('');
   const enc = encodeURIComponent;
   const mailtoHead = 'mailto:' + address + '?subject=' + enc(subject) + '&body=';
   /** The mailto link, with line 4 filled with `teaching` (empty when absent). */
   const mailto = (teaching) => mailtoHead + enc(body(teaching || ''));
-  // For the page's script: the link is before + encodeURIComponent(teaching) + after.
+  // For the page's script, which always fills line 4: the link is before + encodeURIComponent(teaching) + after.
   const prefill = {
     before: mailtoHead + enc(headings.slice(0, slot + 1).map((h, k) => h + CRLF + (k === slot ? '' : CRLF)).join('')),
-    after: enc(CRLF + headings.slice(slot + 1).map((h) => h + CRLF + CRLF).join('')),
+    after: enc(CRLF + CRLF + headings.slice(slot + 1).map((h) => h + CRLF + CRLF).join('')),
   };
-  if (prefill.before + prefill.after !== mailto('')) fail('the pre-fill parts do not rebuild the plain link');
+  if (prefill.before + enc('Article 1') + prefill.after !== mailto('Article 1')) fail('the pre-fill parts do not rebuild the filled link');
 
   // ---- Part 1: the page, in order -------------------------------------------------------
   const title = one(part1, /^Page title: (.+)$/, 'page title');
