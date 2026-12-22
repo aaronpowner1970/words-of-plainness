@@ -74,8 +74,11 @@
             '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>' +
             '<path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>' +
             '<path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>' +
-        '</svg>' +
-        '<span>Read Aloud</span>';
+        '</svg>';
+    {#- AOID2 step 438 (CODE-AOID2-170, ruling AOID2-MEROG-AUDIO-LABEL): the label is the visible text too. -#}
+    var t = document.createElement('span');
+    t.textContent = label;
+    b.appendChild(t);
     pageHeader.appendChild(b);
 })();
 </script>

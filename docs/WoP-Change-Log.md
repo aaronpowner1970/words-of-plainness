@@ -1,6 +1,12 @@
 The author-and-SCRIBE record of every correction to reader-facing text on the site, newest first.
 Not shown to readers and not published: Eleventy's input is src/, so docs/ reaches no build output (AOID2-READER-NO-CHANGELOG, AOID2-CHANGELOG-REPO).
 
+## 21 December 2026 - Addendum A built (switch ON only): the last two "chart"s in the Treasures of Truth guardrail become "map", and the paused Merognosticism narration button shows its label as its visible text (CODE-AOID2-170, AOID2 step 438; rulings AOID2-TREASURES-CHART-REMAINDER and AOID2-MEROG-AUDIO-LABEL)
+- Source: wop-scratch\WoP_AOID2_CompanionFootnotes_APPROVED_20261221.md, section "Addendum A" (21 Dec 2026, CHAT-AOID2-169b). The new words were read from it by script, never retyped.
+- First Edition: the switch-OFF build is byte-identical to the build at 19cd3bf (619 of 619 files).
+  - Treasures of Truth, #the-guardrail (Second Edition): "reads your position now, where the map cannot." and "calibrates to the same North Star the map was drawn by.", each gated `{% if aoidSecondEdition.on %}new{% else %}old{% endif %}`. With the switch ON the section reads "map" throughout and "chart" nowhere.
+  - Merognosticism (Second Edition): the disabled Read Aloud button's visible text is now its label, "Narration is being re-recorded", the same as its tooltip and accessible name (src/_includes/layouts/study.njk, narrationHold branch only; the label comes from the page's front matter). Still disabled and dimmed; one line, no overflow, at 390 and 1280 px.
+
 ## 21 December 2026 - Companion links built (switch ON only, except three ids): ten companion footnote lines and markers in the Articles (seven new, three re-pointed), the markers made links with large tap areas, each linked span's panel naming its companion reading, and the approved page-side fixes on Treasures of Truth, Contention and Merognosticism; three permanent ids on the Sermon on the Mount page (CODE-AOID2-169, AOID2 step 436, approved in steps 435 and 337; rulings AOID2-LINKMAP-APPROVE-SET and AOID2-BV-ARTICLE-LINKS)
 - Source: wop-scratch\WoP_AOID2_CompanionFootnotes_APPROVED_20261221.md (approved by Aaron 21 Dec 2026, 16:13 and 16:57 ET). Every footnote line, panel entry and replacement text was read from it by script, never retyped.
 - First Edition: the switch-OFF build is byte-identical to the build at 4f7e0e8 in 618 of 619 files; the other, /studies/sermon-on-the-mount/, differs only by three id attributes (below).
