@@ -167,7 +167,7 @@ discordChannelId: ""
    a smooth scroll will stop at the moment it starts. The poster's space is now reserved
    (components/articles-presentation.njk). The web fonts' space cannot be: when they arrive after the
    scroll has started, the text above the Article re-wraps into fewer lines and the Article lands too far
-   down the page (measured up to about 950 px at 1400 px wide). So, once per page load, after the load
+   down the page (measured up to about 1,075 px past its 130 px spot at 1400 px wide). So, once per page load, after the load
    event and document.fonts.ready, and once the scroll has come to rest, an Article named in the address
    is put back in place once, without smooth scrolling, and only if it is more than 20 px off.
    Left alone: a reload or back/forward visit (the browser restores the reader's own place), a reader

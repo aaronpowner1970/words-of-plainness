@@ -162,7 +162,7 @@
     </script>
     {% endif %}
 
-    {% block head %}{% endblock %}
+    {% block head %}{% endblock %}{% if page.url and (page.url.startsWith("/studies/") or page.url == "/articles/") %}{% include "partials/link-arrival.njk" %}{% endif %}
     <title>{{ title }}{% if title %} | {% endif %}{{ site.name }}</title>
     
     <!-- Fonts -->

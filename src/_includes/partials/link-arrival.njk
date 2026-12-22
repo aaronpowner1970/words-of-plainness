@@ -1,0 +1,55 @@
+{# Links that name a place inside the page (CODE-AOID2-171, AOID2 step 378).
+   Included in the <head> by layouts/base.njk, only on /studies/ pages and on /articles/.
+
+   The fault: html { scroll-behavior: smooth } (styles.css) makes the browser glide to a link's target,
+   and the browser fixes where a glide will stop at the moment it starts. The web fonts usually arrive
+   after that, the text above the target re-wraps into fewer lines, and the page stops too far down.
+   Without the glide the browser holds the target in place itself while the page finishes loading.
+
+   What this does: while a page opened by such a link is loading, the jump is made without the glide
+   (class wop-arriving on <html>). The glide is back once the page has loaded, its fonts are ready and
+   it has come to rest, or as soon as the reader follows a link within the page. It moves nothing itself.
+   Left alone: a reload or back/forward visit (the browser restores the reader's own place), and on
+   /articles/ every link that does not name an Article (their ids all begin "of-").
+   On study pages the target also stops clear of the fixed header. 8.75rem is 140px at the normal text
+   size and, like the header, grows with the reader's text-size setting. The paragraph the read-aloud
+   player is on (class highlighted, js/audio-sync.js) is left out, so its auto-scroll centres as before. #}
+<style>
+html.wop-arriving { scroll-behavior: auto; }
+{% if page.url != "/articles/" %}:target:not(.highlighted) { scroll-margin-top: 8.75rem; }
+{% endif %}</style>
+<script>
+(function () {
+    var id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
+    if (!id{% if page.url == "/articles/" %} || !/^of-/.test(id){% endif %}) { return; }
+    try {
+        var nav = performance.getEntriesByType('navigation')[0];
+        if (nav && nav.type !== 'navigate') { return; }
+    } catch (e) { /* no navigation timing: carry on */ }
+    var root = document.documentElement;
+    root.classList.add('wop-arriving');
+    function settled() {
+        root.classList.remove('wop-arriving');
+        document.removeEventListener('click', onClick, true);
+    }
+    function onClick(e) {
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (a && a.hash && a.pathname === location.pathname && a.host === location.host) { settled(); }
+    }
+    document.addEventListener('click', onClick, true);
+    function rest() {
+        var lastY = -1, still = 0, frames = 0;
+        (function tick() {
+            var y = window.scrollY;
+            still = (y === lastY) ? still + 1 : 0;
+            lastY = y;
+            if (still < 10 && ++frames < 180) { requestAnimationFrame(tick); return; }   // at rest for 10 frames, or about 3 s
+            settled();
+        })();
+    }
+    window.addEventListener('load', function () {
+        (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(rest);
+    }, { once: true });
+})();
+</script>
