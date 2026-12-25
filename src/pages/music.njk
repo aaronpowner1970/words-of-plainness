@@ -52,16 +52,31 @@ permalink: /music/
 
 {#- Score download: shown under the title only when the arrangement carries a
     `scoreFile` (a PDF under media.wordsofplainness.org/docs/). One data field per
-    arrangement; the usage line always travels with the control. -#}
-{%- macro scoreControl(scoreFile, title, style) -%}
+    arrangement; the usage line always travels with the control. An optional
+    `scoreLabel` renames the control (default "Score (PDF)"). -#}
+{%- macro scoreControl(scoreFile, title, style, scoreLabel) -%}
 {%- if scoreFile -%}
 <div class="row-score">
     <a class="row-score-btn" href="https://media.wordsofplainness.org/docs/{{ scoreFile }}" download
-       aria-label="Download the score (PDF) of {{ title }} ({{ style }})">
+       aria-label="Download the {{ scoreLabel or 'score (PDF)' }} of {{ title }} ({{ style }})">
         <svg class="row-action-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-        <span class="row-action-label">Score (PDF)</span>
+        <span class="row-action-label">{{ scoreLabel or 'Score (PDF)' }}</span>
     </a>
     <span class="row-score-terms">Free to copy and perform for worship and non-commercial use. All other rights reserved.</span>
+</div>
+{%- endif -%}
+{%- endmacro -%}
+
+{#- "How This Was Made" link: shown under the title only when the arrangement
+    carries a `madeUrl`. Shares the score control's look. -#}
+{%- macro madeControl(madeUrl, title, style) -%}
+{%- if madeUrl -%}
+<div class="row-score">
+    <a class="row-score-btn" href="{{ madeUrl }}"
+       aria-label="How This Was Made: {{ title }} ({{ style }})">
+        <svg class="row-action-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+        <span class="row-action-label">How This Was Made</span>
+    </a>
 </div>
 {%- endif -%}
 {%- endmacro -%}
@@ -192,7 +207,7 @@ permalink: /music/
                             <span class="song-label">&mdash; {{ item.label }}</span>
                             <span class="track-chapter-mobile">Psalm {{ psalmNum }}</span>
                         </div>
-                        {{ scoreControl(item.scoreFile, item.title, item.label) }}
+                        {{ scoreControl(item.scoreFile, item.title, item.label, item.scoreLabel) }}{{ madeControl(item.madeUrl, item.title, item.label) }}
                     </td>
                     <td class="col-chapter"><span class="chapter-label">Psalm {{ psalmNum }}</span></td>
                     {{ rowActions(item.title, item.label, item.youtubeId) }}
@@ -209,7 +224,7 @@ permalink: /music/
                             <span class="song-label">&mdash; {{ alt.label }}</span>
                             <span class="track-chapter-mobile">Psalm {{ psalmNum }}</span>
                         </div>
-                        {{ scoreControl(alt.scoreFile, item.title, alt.label) }}
+                        {{ scoreControl(alt.scoreFile, item.title, alt.label, alt.scoreLabel) }}{{ madeControl(alt.madeUrl, item.title, alt.label) }}
                     </td>
                     <td class="col-chapter"><span class="chapter-label">Psalm {{ psalmNum }}</span></td>
                     {{ rowActions(item.title, alt.label, alt.youtubeId, altSlug, alt.file == legacyOwner) }}
