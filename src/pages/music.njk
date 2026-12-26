@@ -202,8 +202,10 @@ permalink: /music/
                     <td class="col-title">
                         {%- set audio = { testimony: { title: item.title, file: item.file, alternates: item.alternates } } -%}
                         {% include "components/listen-anchor.njk" %}
-                        <div class="track-title-group">
+                        {#- `tagline` is optional and shows between the title and the label. It never affects the share links, which are built from the title. -#}
+                        <div class="track-title-group{% if item.tagline %} track-title-group--tagline{% endif %}">
                             <span class="song-title">{{ item.title }}</span>
+                            {% if item.tagline %}<span class="song-label">&mdash; {{ item.tagline }}</span>{% endif %}
                             <span class="song-label">&mdash; {{ item.label }}</span>
                             <span class="track-chapter-mobile">Psalm {{ psalmNum }}</span>
                         </div>
